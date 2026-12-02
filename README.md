@@ -4,10 +4,6 @@ Studi kasus jasa cuci sepatu Republik Bersih, Malang.
 
 Republik Bersih menentukan harga cuci sepatu dari tiga level kesulitan: Easy, Medium, dan Hard. Selama ini level ditentukan manual oleh petugas, sehingga hasilnya bisa berbeda antar petugas dan lambat saat antrean ramai. Proyek ini membangun model klasifikasi citra yang memperkirakan level kesulitan pembersihan dari foto sepatu, lalu menyajikannya dalam dashboard yang bisa dipakai petugas.
 
-**Penulis:** Marcela Setiawan, Amalia Dinda A, Fardita Bilbiana Eka Saputeri<br>
-**Program Studi:** Informatika, Fakultas Teknik, Universitas Muhammadiyah Malang<br>
-**Dosen pengampu:** Setio Basuki, MT., Ph.D.
-
 > **Dashboard online:** https://ml-klasifikasi-kesulitan-cuci-sepatu.streamlit.app/
 
 ---
