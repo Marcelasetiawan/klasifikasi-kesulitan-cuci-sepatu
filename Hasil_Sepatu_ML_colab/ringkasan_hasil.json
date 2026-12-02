@@ -1,0 +1,1205 @@
+{
+ "dataset": {
+  "total": 900,
+  "per_kelas": {
+   "Easy": 300,
+   "Medium": 300,
+   "Hard": 300
+  },
+  "format": {
+   "JPEG": 853,
+   "MPO": 24,
+   "HEIF": 23
+  },
+  "koreksi_exif": 2,
+  "near_duplicate_pasangan": 0,
+  "near_duplicate_lintas_kelas": 0
+ },
+ "split": {
+  "train": {
+   "Easy": 209,
+   "Medium": 211,
+   "Hard": 210,
+   "Total": 630
+  },
+  "val": {
+   "Easy": 45,
+   "Medium": 45,
+   "Hard": 45,
+   "Total": 135
+  },
+  "test": {
+   "Easy": 46,
+   "Medium": 44,
+   "Hard": 45,
+   "Total": 135
+  }
+ },
+ "data_folder": {
+  "train": {
+   "Easy": 209,
+   "Medium": 211,
+   "Hard": 210,
+   "Total": 630
+  },
+  "train_augmented": {
+   "Easy": 418,
+   "Medium": 422,
+   "Hard": 420,
+   "Total": 1260
+  },
+  "val": {
+   "Easy": 45,
+   "Medium": 45,
+   "Hard": 45,
+   "Total": 135
+  },
+  "test": {
+   "Easy": 46,
+   "Medium": 44,
+   "Hard": 45,
+   "Total": 135
+  }
+ },
+ "kelipatan_aug": 2,
+ "aug_online": false,
+ "tuning_cnn": {
+  "K1": {
+   "lr": 0.001,
+   "dropout": 0.4,
+   "batch": 32,
+   "weight_decay": 0.0001,
+   "epoch terbaik": 25,
+   "val acc": 0.6815,
+   "val F1": 0.6805,
+   "waktu (s)": 75.9177
+  },
+  "K2": {
+   "lr": 0.0003,
+   "dropout": 0.4,
+   "batch": 32,
+   "weight_decay": 0.0001,
+   "epoch terbaik": 28,
+   "val acc": 0.7111,
+   "val F1": 0.707,
+   "waktu (s)": 75.689
+  },
+  "K3": {
+   "lr": 0.001,
+   "dropout": 0.2,
+   "batch": 32,
+   "weight_decay": 0.0001,
+   "epoch terbaik": 16,
+   "val acc": 0.6148,
+   "val F1": 0.6174,
+   "waktu (s)": 67.3914
+  },
+  "K4": {
+   "lr": 0.001,
+   "dropout": 0.4,
+   "batch": 16,
+   "weight_decay": 0.0001,
+   "epoch terbaik": 23,
+   "val acc": 0.6296,
+   "val F1": 0.626,
+   "waktu (s)": 81.6203
+  },
+  "K5": {
+   "lr": 0.001,
+   "dropout": 0.4,
+   "batch": 32,
+   "weight_decay": 0.001,
+   "epoch terbaik": 27,
+   "val acc": 0.6148,
+   "val F1": 0.6144,
+   "waktu (s)": 78.7896
+  }
+ },
+ "konfig_cnn_terbaik": "K2",
+ "klasik_cv": {
+  "Original": {
+   "Sobel": {
+    "cv_f1": 0.5454,
+    "param": {
+     "svm__C": "10",
+     "svm__gamma": "0.01",
+     "svm__kernel": "rbf"
+    }
+   },
+   "Sobel + Canny + Laplacian": {
+    "cv_f1": 0.5486,
+    "param": {
+     "svm__C": "10",
+     "svm__gamma": "0.01",
+     "svm__kernel": "rbf"
+    }
+   },
+   "Sobel + Canny + Laplacian + Warna": {
+    "cv_f1": 0.6163,
+    "param": {
+     "svm__C": "10",
+     "svm__gamma": "0.01",
+     "svm__kernel": "rbf"
+    }
+   },
+   "Klasik ditingkatkan": {
+    "cv_f1": 0.7434,
+    "param": {
+     "svm__C": "100",
+     "svm__gamma": "scale",
+     "svm__kernel": "rbf"
+    }
+   }
+  },
+  "Augmented": {
+   "Sobel": {
+    "cv_f1": 0.516,
+    "param": {
+     "svm__C": "1",
+     "svm__gamma": "scale",
+     "svm__kernel": "rbf"
+    }
+   },
+   "Sobel + Canny + Laplacian": {
+    "cv_f1": 0.5226,
+    "param": {
+     "svm__C": "10",
+     "svm__gamma": "0.01",
+     "svm__kernel": "rbf"
+    }
+   },
+   "Sobel + Canny + Laplacian + Warna": {
+    "cv_f1": 0.6036,
+    "param": {
+     "svm__C": "1",
+     "svm__gamma": "0.01",
+     "svm__kernel": "rbf"
+    }
+   },
+   "Klasik ditingkatkan": {
+    "cv_f1": 0.7113,
+    "param": {
+     "svm__C": "10",
+     "svm__gamma": "0.01",
+     "svm__kernel": "rbf"
+    }
+   }
+  }
+ },
+ "importance_klasik": {
+  "Original": {
+   "Sobel + Canny + Laplacian": {
+    "Laplacian": 0.0581,
+    "Canny": 0.0788,
+    "Sobel": 0.1333
+   },
+   "Sobel + Canny + Laplacian + Warna": {
+    "Laplacian": 0.0216,
+    "Canny": 0.0532,
+    "Warna": 0.1199,
+    "Sobel": 0.1319
+   },
+   "Klasik ditingkatkan": {
+    "Tepi abu-abu (Sobel/Laplacian/Canny)": 0.0503,
+    "Warna": 0.154,
+    "Tekstur (Gabor/LBP)": 0.1757,
+    "Tepi kanal warna (Sobel/Laplacian)": 0.1889,
+    "Warna area sepatu": 0.2234
+   }
+  },
+  "Augmented": {
+   "Sobel + Canny + Laplacian": {
+    "Laplacian": 0.082,
+    "Canny": 0.1194,
+    "Sobel": 0.1415
+   },
+   "Sobel + Canny + Laplacian + Warna": {
+    "Laplacian": 0.0388,
+    "Canny": 0.0576,
+    "Warna": 0.1173,
+    "Sobel": 0.1189
+   },
+   "Klasik ditingkatkan": {
+    "Tepi abu-abu (Sobel/Laplacian/Canny)": 0.0338,
+    "Tekstur (Gabor/LBP)": 0.1406,
+    "Warna": 0.1514,
+    "Tepi kanal warna (Sobel/Laplacian)": 0.1641,
+    "Warna area sepatu": 0.1939
+   }
+  }
+ },
+ "perbandingan_original_vs_augmented": {
+  "Fitur 1: Sobel + SVM": {
+   "Akurasi Original": 0.5037,
+   "F1 Original": 0.5019,
+   "Akurasi Augmented": 0.5037,
+   "F1 Augmented": 0.5042,
+   "Selisih akurasi": 0.0,
+   "Selisih F1": 0.0023
+  },
+  "Fitur 2: Sobel + Canny + Laplacian + SVM (baseline)": {
+   "Akurasi Original": 0.5333,
+   "F1 Original": 0.5337,
+   "Akurasi Augmented": 0.563,
+   "F1 Augmented": 0.5634,
+   "Selisih akurasi": 0.0296,
+   "Selisih F1": 0.0297
+  },
+  "Fitur 3: Fitur 2 + Warna + SVM": {
+   "Akurasi Original": 0.6148,
+   "F1 Original": 0.6101,
+   "Akurasi Augmented": 0.6222,
+   "F1 Augmented": 0.6203,
+   "Selisih akurasi": 0.0074,
+   "Selisih F1": 0.0102
+  },
+  "Fitur 4: Klasik ditingkatkan + SVM": {
+   "Akurasi Original": 0.8667,
+   "F1 Original": 0.8613,
+   "Akurasi Augmented": 0.8222,
+   "F1 Augmented": 0.8213,
+   "Selisih akurasi": -0.0444,
+   "Selisih F1": -0.0399
+  },
+  "Fitur 5: Embedding DINOv2 + SVM": {
+   "Akurasi Original": 0.8593,
+   "F1 Original": 0.858,
+   "Akurasi Augmented": 0.8593,
+   "F1 Augmented": 0.8587,
+   "Selisih akurasi": 0.0,
+   "Selisih F1": 0.0007
+  },
+  "CNN dari nol": {
+   "Akurasi Original": 0.6519,
+   "F1 Original": 0.6286,
+   "Akurasi Augmented": 0.7407,
+   "F1 Augmented": 0.7383,
+   "Selisih akurasi": 0.0889,
+   "Selisih F1": 0.1096
+  },
+  "ResNet-50 (fine-tuning)": {
+   "Akurasi Original": 0.8519,
+   "F1 Original": 0.8505,
+   "Akurasi Augmented": 0.7852,
+   "F1 Augmented": 0.7809,
+   "Selisih akurasi": -0.0667,
+   "Selisih F1": -0.0696
+  },
+  "MobileNetV3 (fine-tuning)": {
+   "Akurasi Original": 0.7926,
+   "F1 Original": 0.7916,
+   "Akurasi Augmented": 0.7704,
+   "F1 Augmented": 0.7682,
+   "Selisih akurasi": -0.0222,
+   "Selisih F1": -0.0234
+  },
+  "EfficientNet-B0 (fine-tuning)": {
+   "Akurasi Original": 0.7704,
+   "F1 Original": 0.7605,
+   "Akurasi Augmented": 0.8074,
+   "F1 Augmented": 0.8035,
+   "Selisih akurasi": 0.037,
+   "Selisih F1": 0.043
+  },
+  "LoRA DINOv2": {
+   "Akurasi Original": 0.8,
+   "F1 Original": 0.7984,
+   "Akurasi Augmented": 0.8222,
+   "F1 Augmented": 0.822,
+   "Selisih akurasi": 0.0222,
+   "Selisih F1": 0.0236
+  }
+ },
+ "uji_ketahanan_10x": {
+  "Sobel": {
+   "rata2": 0.5372,
+   "std": 0.0401,
+   "min": 0.4833,
+   "max": 0.6222
+  },
+  "Sobel + Canny + Laplacian": {
+   "rata2": 0.5494,
+   "std": 0.0293,
+   "min": 0.5,
+   "max": 0.5944
+  },
+  "Sobel + Canny + Laplacian + Warna": {
+   "rata2": 0.6183,
+   "std": 0.0333,
+   "min": 0.5667,
+   "max": 0.6778
+  },
+  "Klasik ditingkatkan": {
+   "rata2": 0.7828,
+   "std": 0.0327,
+   "min": 0.7389,
+   "max": 0.85
+  }
+ },
+ "akurasi_per_kelas": {
+  "Klasik: Sobel [Original]": {
+   "Easy": 0.5652,
+   "Medium": 0.4318,
+   "Hard": 0.5111,
+   "Akurasi total": 0.5037
+  },
+  "Klasik: Sobel [Augmented]": {
+   "Easy": 0.5,
+   "Medium": 0.5455,
+   "Hard": 0.4667,
+   "Akurasi total": 0.5037
+  },
+  "Klasik: Sobel + Canny + Laplacian [Original]": {
+   "Easy": 0.5435,
+   "Medium": 0.5455,
+   "Hard": 0.5111,
+   "Akurasi total": 0.5333
+  },
+  "Klasik: Sobel + Canny + Laplacian [Augmented]": {
+   "Easy": 0.6087,
+   "Medium": 0.5682,
+   "Hard": 0.5111,
+   "Akurasi total": 0.563
+  },
+  "Klasik: Sobel + Canny + Laplacian + Warna [Original]": {
+   "Easy": 0.7609,
+   "Medium": 0.5455,
+   "Hard": 0.5333,
+   "Akurasi total": 0.6148
+  },
+  "Klasik: Sobel + Canny + Laplacian + Warna [Augmented]": {
+   "Easy": 0.6957,
+   "Medium": 0.6364,
+   "Hard": 0.5333,
+   "Akurasi total": 0.6222
+  },
+  "Klasik: Klasik ditingkatkan [Original]": {
+   "Easy": 0.9783,
+   "Medium": 0.6818,
+   "Hard": 0.9333,
+   "Akurasi total": 0.8667
+  },
+  "Klasik: Klasik ditingkatkan [Augmented]": {
+   "Easy": 0.9348,
+   "Medium": 0.75,
+   "Hard": 0.7778,
+   "Akurasi total": 0.8222
+  },
+  "Deep Learning (CNN) [Original]": {
+   "Easy": 0.7826,
+   "Medium": 0.3409,
+   "Hard": 0.8222,
+   "Akurasi total": 0.6519
+  },
+  "Deep Learning (CNN) [Augmented]": {
+   "Easy": 0.8478,
+   "Medium": 0.7727,
+   "Hard": 0.6,
+   "Akurasi total": 0.7407
+  },
+  "Transfer Learning (ResNet-50) [Original]": {
+   "Easy": 0.913,
+   "Medium": 0.7273,
+   "Hard": 0.9111,
+   "Akurasi total": 0.8519
+  },
+  "Transfer Learning (ResNet-50) [Augmented]": {
+   "Easy": 0.8478,
+   "Medium": 0.6364,
+   "Hard": 0.8667,
+   "Akurasi total": 0.7852
+  },
+  "Transfer Learning (MobileNetV3) [Original]": {
+   "Easy": 0.8478,
+   "Medium": 0.7045,
+   "Hard": 0.8222,
+   "Akurasi total": 0.7926
+  },
+  "Transfer Learning (MobileNetV3) [Augmented]": {
+   "Easy": 0.8696,
+   "Medium": 0.7045,
+   "Hard": 0.7333,
+   "Akurasi total": 0.7704
+  },
+  "Transfer Learning (EfficientNet-B0) [Original]": {
+   "Easy": 0.8696,
+   "Medium": 0.5455,
+   "Hard": 0.8889,
+   "Akurasi total": 0.7704
+  },
+  "Transfer Learning (EfficientNet-B0) [Augmented]": {
+   "Easy": 0.8696,
+   "Medium": 0.6591,
+   "Hard": 0.8889,
+   "Akurasi total": 0.8074
+  },
+  "Transfer Learning (DINOv2 beku + SVM) [Original]": {
+   "Easy": 0.9348,
+   "Medium": 0.7727,
+   "Hard": 0.8667,
+   "Akurasi total": 0.8593
+  },
+  "Transfer Learning (DINOv2 beku + SVM) [Augmented]": {
+   "Easy": 0.913,
+   "Medium": 0.7955,
+   "Hard": 0.8667,
+   "Akurasi total": 0.8593
+  },
+  "LoRA (DINOv2) [Original]": {
+   "Easy": 0.8696,
+   "Medium": 0.7045,
+   "Hard": 0.8222,
+   "Akurasi total": 0.8
+  },
+  "LoRA (DINOv2) [Augmented]": {
+   "Easy": 0.8913,
+   "Medium": 0.75,
+   "Hard": 0.8222,
+   "Akurasi total": 0.8222
+  }
+ },
+ "kembar_persis": 0,
+ "model_terbaik": "Transfer Learning (EfficientNet-B0) [Augmented]",
+ "model": {
+  "Klasik: Sobel [Original]": {
+   "akurasi": 0.5037,
+   "precision": 0.5027,
+   "recall": 0.5027,
+   "f1_macro": 0.5019,
+   "fatal_easy_hard": 0.163,
+   "under_estimate": 0.2444,
+   "over_estimate": 0.2519,
+   "val_f1": 0.5474,
+   "f1_per_kelas": {
+    "Easy": 0.5532,
+    "Medium": 0.4578,
+    "Hard": 0.4946
+   },
+   "confusion_matrix": [
+    [
+     26,
+     9,
+     11
+    ],
+    [
+     11,
+     19,
+     14
+    ],
+    [
+     11,
+     11,
+     23
+    ]
+   ],
+   "param_dilatih": null,
+   "param_total": null,
+   "epoch": null,
+   "waktu_latih_s": 26.7,
+   "inferensi_ms": 0.09
+  },
+  "Klasik: Sobel [Augmented]": {
+   "akurasi": 0.5037,
+   "precision": 0.5071,
+   "recall": 0.504,
+   "f1_macro": 0.5042,
+   "fatal_easy_hard": 0.163,
+   "under_estimate": 0.2296,
+   "over_estimate": 0.2667,
+   "val_f1": 0.4904,
+   "f1_per_kelas": {
+    "Easy": 0.5349,
+    "Medium": 0.5161,
+    "Hard": 0.4615
+   },
+   "confusion_matrix": [
+    [
+     23,
+     11,
+     12
+    ],
+    [
+     7,
+     24,
+     13
+    ],
+    [
+     10,
+     14,
+     21
+    ]
+   ],
+   "param_dilatih": null,
+   "param_total": null,
+   "epoch": null,
+   "waktu_latih_s": 72.2,
+   "inferensi_ms": 0.16
+  },
+  "Klasik: Sobel + Canny + Laplacian [Original]": {
+   "akurasi": 0.5333,
+   "precision": 0.5347,
+   "recall": 0.5333,
+   "f1_macro": 0.5337,
+   "fatal_easy_hard": 0.163,
+   "under_estimate": 0.2074,
+   "over_estimate": 0.2593,
+   "val_f1": 0.5426,
+   "f1_per_kelas": {
+    "Easy": 0.5618,
+    "Medium": 0.5393,
+    "Hard": 0.5
+   },
+   "confusion_matrix": [
+    [
+     25,
+     11,
+     10
+    ],
+    [
+     6,
+     24,
+     14
+    ],
+    [
+     12,
+     10,
+     23
+    ]
+   ],
+   "param_dilatih": null,
+   "param_total": null,
+   "epoch": null,
+   "waktu_latih_s": 11.3,
+   "inferensi_ms": 0.17
+  },
+  "Klasik: Sobel + Canny + Laplacian [Augmented]": {
+   "akurasi": 0.563,
+   "precision": 0.5649,
+   "recall": 0.5627,
+   "f1_macro": 0.5634,
+   "fatal_easy_hard": 0.1407,
+   "under_estimate": 0.2148,
+   "over_estimate": 0.2222,
+   "val_f1": 0.5374,
+   "f1_per_kelas": {
+    "Easy": 0.6292,
+    "Medium": 0.5556,
+    "Hard": 0.5055
+   },
+   "confusion_matrix": [
+    [
+     28,
+     7,
+     11
+    ],
+    [
+     7,
+     25,
+     12
+    ],
+    [
+     8,
+     14,
+     23
+    ]
+   ],
+   "param_dilatih": null,
+   "param_total": null,
+   "epoch": null,
+   "waktu_latih_s": 122.4,
+   "inferensi_ms": 0.51
+  },
+  "Klasik: Sobel + Canny + Laplacian + Warna [Original]": {
+   "akurasi": 0.6148,
+   "precision": 0.616,
+   "recall": 0.6132,
+   "f1_macro": 0.6101,
+   "fatal_easy_hard": 0.1407,
+   "under_estimate": 0.2222,
+   "over_estimate": 0.163,
+   "val_f1": 0.6364,
+   "f1_per_kelas": {
+    "Easy": 0.6796,
+    "Medium": 0.5926,
+    "Hard": 0.5581
+   },
+   "confusion_matrix": [
+    [
+     35,
+     5,
+     6
+    ],
+    [
+     9,
+     24,
+     11
+    ],
+    [
+     13,
+     8,
+     24
+    ]
+   ],
+   "param_dilatih": null,
+   "param_total": null,
+   "epoch": null,
+   "waktu_latih_s": 6.3,
+   "inferensi_ms": 0.18
+  },
+  "Klasik: Sobel + Canny + Laplacian + Warna [Augmented]": {
+   "akurasi": 0.6222,
+   "precision": 0.6202,
+   "recall": 0.6218,
+   "f1_macro": 0.6203,
+   "fatal_easy_hard": 0.1333,
+   "under_estimate": 0.2074,
+   "over_estimate": 0.1704,
+   "val_f1": 0.6132,
+   "f1_per_kelas": {
+    "Easy": 0.6737,
+    "Medium": 0.6292,
+    "Hard": 0.5581
+   },
+   "confusion_matrix": [
+    [
+     32,
+     6,
+     8
+    ],
+    [
+     7,
+     28,
+     9
+    ],
+    [
+     10,
+     11,
+     24
+    ]
+   ],
+   "param_dilatih": null,
+   "param_total": null,
+   "epoch": null,
+   "waktu_latih_s": 64.0,
+   "inferensi_ms": 0.47
+  },
+  "Klasik: Klasik ditingkatkan [Original]": {
+   "akurasi": 0.8667,
+   "precision": 0.8769,
+   "recall": 0.8645,
+   "f1_macro": 0.8613,
+   "fatal_easy_hard": 0.0148,
+   "under_estimate": 0.0889,
+   "over_estimate": 0.0444,
+   "val_f1": 0.7928,
+   "f1_per_kelas": {
+    "Easy": 0.8911,
+    "Medium": 0.7895,
+    "Hard": 0.9032
+   },
+   "confusion_matrix": [
+    [
+     45,
+     0,
+     1
+    ],
+    [
+     9,
+     30,
+     5
+    ],
+    [
+     1,
+     2,
+     42
+    ]
+   ],
+   "param_dilatih": null,
+   "param_total": null,
+   "epoch": null,
+   "waktu_latih_s": 8.2,
+   "inferensi_ms": 0.3
+  },
+  "Klasik: Klasik ditingkatkan [Augmented]": {
+   "akurasi": 0.8222,
+   "precision": 0.8335,
+   "recall": 0.8209,
+   "f1_macro": 0.8213,
+   "fatal_easy_hard": 0.0444,
+   "under_estimate": 0.1407,
+   "over_estimate": 0.037,
+   "val_f1": 0.7707,
+   "f1_per_kelas": {
+    "Easy": 0.835,
+    "Medium": 0.7857,
+    "Hard": 0.8434
+   },
+   "confusion_matrix": [
+    [
+     43,
+     2,
+     1
+    ],
+    [
+     9,
+     33,
+     2
+    ],
+    [
+     5,
+     5,
+     35
+    ]
+   ],
+   "param_dilatih": null,
+   "param_total": null,
+   "epoch": null,
+   "waktu_latih_s": 28.4,
+   "inferensi_ms": 0.62
+  },
+  "Deep Learning (CNN) [Original]": {
+   "akurasi": 0.6519,
+   "precision": 0.6579,
+   "recall": 0.6486,
+   "f1_macro": 0.6286,
+   "fatal_easy_hard": 0.0815,
+   "under_estimate": 0.1778,
+   "over_estimate": 0.1704,
+   "val_f1": 0.6293,
+   "f1_per_kelas": {
+    "Easy": 0.7059,
+    "Medium": 0.4545,
+    "Hard": 0.7255
+   },
+   "confusion_matrix": [
+    [
+     36,
+     3,
+     7
+    ],
+    [
+     16,
+     15,
+     13
+    ],
+    [
+     4,
+     4,
+     37
+    ]
+   ],
+   "param_dilatih": 1173987,
+   "param_total": 1173987,
+   "epoch": 33,
+   "waktu_latih_s": 86.2,
+   "inferensi_ms": 3.85
+  },
+  "Deep Learning (CNN) [Augmented]": {
+   "akurasi": 0.7407,
+   "precision": 0.7551,
+   "recall": 0.7402,
+   "f1_macro": 0.7383,
+   "fatal_easy_hard": 0.0444,
+   "under_estimate": 0.1926,
+   "over_estimate": 0.0667,
+   "val_f1": 0.7187,
+   "f1_per_kelas": {
+    "Easy": 0.8125,
+    "Medium": 0.701,
+    "Hard": 0.7013
+   },
+   "confusion_matrix": [
+    [
+     39,
+     4,
+     3
+    ],
+    [
+     8,
+     34,
+     2
+    ],
+    [
+     3,
+     15,
+     27
+    ]
+   ],
+   "param_dilatih": 1173987,
+   "param_total": 1173987,
+   "epoch": 60,
+   "waktu_latih_s": 277.1,
+   "inferensi_ms": 3.71
+  },
+  "Transfer Learning (ResNet-50) [Original]": {
+   "akurasi": 0.8519,
+   "precision": 0.8582,
+   "recall": 0.8505,
+   "f1_macro": 0.8505,
+   "fatal_easy_hard": 0.0222,
+   "under_estimate": 0.1037,
+   "over_estimate": 0.0444,
+   "val_f1": 0.8283,
+   "f1_per_kelas": {
+    "Easy": 0.84,
+    "Medium": 0.7901,
+    "Hard": 0.9213
+   },
+   "confusion_matrix": [
+    [
+     42,
+     3,
+     1
+    ],
+    [
+     10,
+     32,
+     2
+    ],
+    [
+     2,
+     2,
+     41
+    ]
+   ],
+   "param_dilatih": 14970883,
+   "param_total": 23514179,
+   "epoch": 30,
+   "waktu_latih_s": 67.0,
+   "inferensi_ms": 4.81
+  },
+  "Transfer Learning (ResNet-50) [Augmented]": {
+   "akurasi": 0.7852,
+   "precision": 0.7822,
+   "recall": 0.7836,
+   "f1_macro": 0.7809,
+   "fatal_easy_hard": 0.0222,
+   "under_estimate": 0.1037,
+   "over_estimate": 0.1111,
+   "val_f1": 0.8208,
+   "f1_per_kelas": {
+    "Easy": 0.8387,
+    "Medium": 0.6829,
+    "Hard": 0.8211
+   },
+   "confusion_matrix": [
+    [
+     39,
+     4,
+     3
+    ],
+    [
+     8,
+     28,
+     8
+    ],
+    [
+     0,
+     6,
+     39
+    ]
+   ],
+   "param_dilatih": 14970883,
+   "param_total": 23514179,
+   "epoch": 30,
+   "waktu_latih_s": 108.0,
+   "inferensi_ms": 5.01
+  },
+  "Transfer Learning (MobileNetV3) [Original]": {
+   "akurasi": 0.7926,
+   "precision": 0.7932,
+   "recall": 0.7915,
+   "f1_macro": 0.7916,
+   "fatal_easy_hard": 0.0296,
+   "under_estimate": 0.0889,
+   "over_estimate": 0.1185,
+   "val_f1": 0.8207,
+   "f1_per_kelas": {
+    "Easy": 0.8667,
+    "Medium": 0.7209,
+    "Hard": 0.7872
+   },
+   "confusion_matrix": [
+    [
+     39,
+     4,
+     3
+    ],
+    [
+     4,
+     31,
+     9
+    ],
+    [
+     1,
+     7,
+     37
+    ]
+   ],
+   "param_dilatih": 3413387,
+   "param_total": 4205875,
+   "epoch": 23,
+   "waktu_latih_s": 42.6,
+   "inferensi_ms": 3.74
+  },
+  "Transfer Learning (MobileNetV3) [Augmented]": {
+   "akurasi": 0.7704,
+   "precision": 0.7689,
+   "recall": 0.7691,
+   "f1_macro": 0.7682,
+   "fatal_easy_hard": 0.0444,
+   "under_estimate": 0.1407,
+   "over_estimate": 0.0889,
+   "val_f1": 0.7992,
+   "f1_per_kelas": {
+    "Easy": 0.8333,
+    "Medium": 0.7126,
+    "Hard": 0.7586
+   },
+   "confusion_matrix": [
+    [
+     40,
+     3,
+     3
+    ],
+    [
+     7,
+     31,
+     6
+    ],
+    [
+     3,
+     9,
+     33
+    ]
+   ],
+   "param_dilatih": 3413387,
+   "param_total": 4205875,
+   "epoch": 29,
+   "waktu_latih_s": 81.8,
+   "inferensi_ms": 3.33
+  },
+  "Transfer Learning (EfficientNet-B0) [Original]": {
+   "akurasi": 0.7704,
+   "precision": 0.7746,
+   "recall": 0.768,
+   "f1_macro": 0.7605,
+   "fatal_easy_hard": 0.037,
+   "under_estimate": 0.1259,
+   "over_estimate": 0.1037,
+   "val_f1": 0.7922,
+   "f1_per_kelas": {
+    "Easy": 0.8081,
+    "Medium": 0.6486,
+    "Hard": 0.8247
+   },
+   "confusion_matrix": [
+    [
+     40,
+     2,
+     4
+    ],
+    [
+     12,
+     24,
+     8
+    ],
+    [
+     1,
+     4,
+     40
+    ]
+   ],
+   "param_dilatih": 3159583,
+   "param_total": 4011391,
+   "epoch": 22,
+   "waktu_latih_s": 43.8,
+   "inferensi_ms": 3.93
+  },
+  "Transfer Learning (EfficientNet-B0) [Augmented]": {
+   "akurasi": 0.8074,
+   "precision": 0.8124,
+   "recall": 0.8058,
+   "f1_macro": 0.8035,
+   "fatal_easy_hard": 0.0444,
+   "under_estimate": 0.1111,
+   "over_estimate": 0.0815,
+   "val_f1": 0.8522,
+   "f1_per_kelas": {
+    "Easy": 0.8247,
+    "Medium": 0.7436,
+    "Hard": 0.8421
+   },
+   "confusion_matrix": [
+    [
+     40,
+     1,
+     5
+    ],
+    [
+     10,
+     29,
+     5
+    ],
+    [
+     1,
+     4,
+     40
+    ]
+   ],
+   "param_dilatih": 3159583,
+   "param_total": 4011391,
+   "epoch": 30,
+   "waktu_latih_s": 97.5,
+   "inferensi_ms": 4.05
+  },
+  "Transfer Learning (DINOv2 beku + SVM) [Original]": {
+   "akurasi": 0.8593,
+   "precision": 0.8598,
+   "recall": 0.8581,
+   "f1_macro": 0.858,
+   "fatal_easy_hard": 0.0,
+   "under_estimate": 0.0963,
+   "over_estimate": 0.0444,
+   "val_f1": 0.8365,
+   "f1_per_kelas": {
+    "Easy": 0.8958,
+    "Medium": 0.7816,
+    "Hard": 0.8966
+   },
+   "confusion_matrix": [
+    [
+     43,
+     3,
+     0
+    ],
+    [
+     7,
+     34,
+     3
+    ],
+    [
+     0,
+     6,
+     39
+    ]
+   ],
+   "param_dilatih": 0,
+   "param_total": 22056576,
+   "epoch": null,
+   "waktu_latih_s": 35.7,
+   "inferensi_ms": 0.33
+  },
+  "Transfer Learning (DINOv2 beku + SVM) [Augmented]": {
+   "akurasi": 0.8593,
+   "precision": 0.8604,
+   "recall": 0.8584,
+   "f1_macro": 0.8587,
+   "fatal_easy_hard": 0.0074,
+   "under_estimate": 0.0963,
+   "over_estimate": 0.0444,
+   "val_f1": 0.8379,
+   "f1_per_kelas": {
+    "Easy": 0.8842,
+    "Medium": 0.7955,
+    "Hard": 0.8966
+   },
+   "confusion_matrix": [
+    [
+     42,
+     3,
+     1
+    ],
+    [
+     7,
+     35,
+     2
+    ],
+    [
+     0,
+     6,
+     39
+    ]
+   ],
+   "param_dilatih": 0,
+   "param_total": 22056576,
+   "epoch": null,
+   "waktu_latih_s": 80.5,
+   "inferensi_ms": 0.61
+  },
+  "LoRA (DINOv2) [Original]": {
+   "akurasi": 0.8,
+   "precision": 0.7984,
+   "recall": 0.7988,
+   "f1_macro": 0.7984,
+   "fatal_easy_hard": 0.0148,
+   "under_estimate": 0.1185,
+   "over_estimate": 0.0815,
+   "val_f1": 0.8143,
+   "f1_per_kelas": {
+    "Easy": 0.8511,
+    "Medium": 0.7126,
+    "Hard": 0.8315
+   },
+   "confusion_matrix": [
+    [
+     40,
+     4,
+     2
+    ],
+    [
+     8,
+     31,
+     5
+    ],
+    [
+     0,
+     8,
+     37
+    ]
+   ],
+   "param_dilatih": 297219,
+   "param_total": 22356102,
+   "epoch": 14,
+   "waktu_latih_s": 69.1,
+   "inferensi_ms": 8.58
+  },
+  "LoRA (DINOv2) [Augmented]": {
+   "akurasi": 0.8222,
+   "precision": 0.827,
+   "recall": 0.8212,
+   "f1_macro": 0.822,
+   "fatal_easy_hard": 0.0222,
+   "under_estimate": 0.1333,
+   "over_estimate": 0.0444,
+   "val_f1": 0.8078,
+   "f1_per_kelas": {
+    "Easy": 0.8367,
+    "Medium": 0.7586,
+    "Hard": 0.8706
+   },
+   "confusion_matrix": [
+    [
+     41,
+     3,
+     2
+    ],
+    [
+     10,
+     33,
+     1
+    ],
+    [
+     1,
+     7,
+     37
+    ]
+   ],
+   "param_dilatih": 297219,
+   "param_total": 22356102,
+   "epoch": 29,
+   "waktu_latih_s": 258.5,
+   "inferensi_ms": 9.13
+  }
+ }
+}

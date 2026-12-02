@@ -1,0 +1,180 @@
+{
+  "kelas": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "img_size": 224,
+  "ukuran_klasik": 256,
+  "mean_imagenet": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std_imagenet": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "lora_base": "facebook/dinov2-small",
+  "resize_dl": "langsung",
+  "tta": true,
+  "mean_lora": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std_lora": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "eksperimen": [
+    "Original",
+    "Augmented"
+  ],
+  "arsitektur_tl": [
+    "ResNet-50",
+    "MobileNetV3",
+    "EfficientNet-B0"
+  ],
+  "konfig_cnn": {
+    "lr": 0.0003,
+    "dropout": 0.4,
+    "batch": 32,
+    "weight_decay": 0.0001
+  },
+  "kelipatan_aug": 2,
+  "aug_online": false,
+  "model_terbaik": "Transfer Learning (EfficientNet-B0) [Augmented]",
+  "daftar_model": [
+    {
+      "model": "Fitur 1: Sobel + SVM",
+      "eksperimen": "Original",
+      "file": "fitur1_sobel_svm_original.joblib",
+      "jenis": "svm_klasik",
+      "fitur": "Sobel"
+    },
+    {
+      "model": "Fitur 2: Sobel + Canny + Laplacian + SVM (baseline)",
+      "eksperimen": "Original",
+      "file": "fitur2_baseline_svm_original.joblib",
+      "jenis": "svm_klasik",
+      "fitur": "Sobel + Canny + Laplacian"
+    },
+    {
+      "model": "Fitur 3: Fitur 2 + Warna + SVM",
+      "eksperimen": "Original",
+      "file": "fitur3_warna_svm_original.joblib",
+      "jenis": "svm_klasik",
+      "fitur": "Sobel + Canny + Laplacian + Warna"
+    },
+    {
+      "model": "Fitur 4: Klasik ditingkatkan + SVM",
+      "eksperimen": "Original",
+      "file": "fitur4_ditingkatkan_svm_original.joblib",
+      "jenis": "svm_klasik",
+      "fitur": "Klasik ditingkatkan"
+    },
+    {
+      "model": "Fitur 5: Embedding DINOv2 + SVM",
+      "eksperimen": "Original",
+      "file": "fitur5_dinov2_svm_original.joblib",
+      "jenis": "svm_dinov2"
+    },
+    {
+      "model": "CNN",
+      "eksperimen": "Original",
+      "file": "cnn_scratch_original.pt",
+      "jenis": "cnn"
+    },
+    {
+      "model": "ResNet-50",
+      "eksperimen": "Original",
+      "file": "resnet50_original.pt",
+      "jenis": "transfer_learning"
+    },
+    {
+      "model": "MobileNetV3",
+      "eksperimen": "Original",
+      "file": "mobilenetv3_original.pt",
+      "jenis": "transfer_learning"
+    },
+    {
+      "model": "EfficientNet-B0",
+      "eksperimen": "Original",
+      "file": "efficientnetb0_original.pt",
+      "jenis": "transfer_learning"
+    },
+    {
+      "model": "LoRA DINOv2",
+      "eksperimen": "Original",
+      "file": "lora_adapter_original",
+      "jenis": "lora"
+    },
+    {
+      "model": "Fitur 1: Sobel + SVM",
+      "eksperimen": "Augmented",
+      "file": "fitur1_sobel_svm_augmented.joblib",
+      "jenis": "svm_klasik",
+      "fitur": "Sobel"
+    },
+    {
+      "model": "Fitur 2: Sobel + Canny + Laplacian + SVM (baseline)",
+      "eksperimen": "Augmented",
+      "file": "fitur2_baseline_svm_augmented.joblib",
+      "jenis": "svm_klasik",
+      "fitur": "Sobel + Canny + Laplacian"
+    },
+    {
+      "model": "Fitur 3: Fitur 2 + Warna + SVM",
+      "eksperimen": "Augmented",
+      "file": "fitur3_warna_svm_augmented.joblib",
+      "jenis": "svm_klasik",
+      "fitur": "Sobel + Canny + Laplacian + Warna"
+    },
+    {
+      "model": "Fitur 4: Klasik ditingkatkan + SVM",
+      "eksperimen": "Augmented",
+      "file": "fitur4_ditingkatkan_svm_augmented.joblib",
+      "jenis": "svm_klasik",
+      "fitur": "Klasik ditingkatkan"
+    },
+    {
+      "model": "Fitur 5: Embedding DINOv2 + SVM",
+      "eksperimen": "Augmented",
+      "file": "fitur5_dinov2_svm_augmented.joblib",
+      "jenis": "svm_dinov2"
+    },
+    {
+      "model": "CNN",
+      "eksperimen": "Augmented",
+      "file": "cnn_scratch_augmented.pt",
+      "jenis": "cnn"
+    },
+    {
+      "model": "ResNet-50",
+      "eksperimen": "Augmented",
+      "file": "resnet50_augmented.pt",
+      "jenis": "transfer_learning"
+    },
+    {
+      "model": "MobileNetV3",
+      "eksperimen": "Augmented",
+      "file": "mobilenetv3_augmented.pt",
+      "jenis": "transfer_learning"
+    },
+    {
+      "model": "EfficientNet-B0",
+      "eksperimen": "Augmented",
+      "file": "efficientnetb0_augmented.pt",
+      "jenis": "transfer_learning"
+    },
+    {
+      "model": "LoRA DINOv2",
+      "eksperimen": "Augmented",
+      "file": "lora_adapter_augmented",
+      "jenis": "lora"
+    }
+  ]
+}

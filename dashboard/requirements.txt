@@ -1,0 +1,18 @@
+# torch versi CPU (jauh lebih kecil daripada versi CUDA; server deploy tidak punya GPU)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+torchvision==0.29.1+cpu
+
+# versi disamakan dengan lingkungan yang sudah diuji (Python 3.10)
+streamlit==1.64.0
+altair==6.2.2
+numpy==2.2.6
+pandas==2.3.3
+pillow==12.3.0
+pillow-heif==1.8.1
+opencv-python-headless
+scikit-image==0.25.2
+scikit-learn==1.6.1   # sama dengan versi di Google Colab saat model SVM disimpan
+joblib==1.6.0
+transformers==5.20.0
+peft==0.21.2

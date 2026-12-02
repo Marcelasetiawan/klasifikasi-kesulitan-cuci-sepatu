@@ -1,0 +1,36 @@
+[theme]
+base = "light"
+primaryColor = "#1D4ED8"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+borderColor = "#DCE4F2"
+showWidgetBorder = true
+showSidebarBorder = false
+baseRadius = "12px"
+buttonRadius = "10px"
+font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+baseFontSize = 15
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+linkUnderline = false
+chartCategoricalColors = ["#2563EB", "#F59E0B", "#16A34A", "#EF4444", "#8B5CF6", "#0EA5E9", "#EC4899"]
+greenColor = "#16A34A"
+orangeColor = "#EA580C"
+redColor = "#DC2626"
+blueColor = "#2563EB"
+violetColor = "#7C3AED"
+dataframeHeaderBackgroundColor = "#EEF3FC"
+
+[theme.sidebar]
+backgroundColor = "#1D4ED8"
+secondaryBackgroundColor = "#2F5FE3"
+textColor = "#FFFFFF"
+borderColor = "#3D6CEB"
+primaryColor = "#FFFFFF"
+codeBackgroundColor = "#2F5FE3"
+
+[server]
+maxUploadSize = 25
+
+[client]
+toolbarMode = "minimal"

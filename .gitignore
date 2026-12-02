@@ -1,0 +1,24 @@
+# Repo ini memakai daftar putih: semua diabaikan, kecuali yang dibuka di bawah.
+/*
+
+!/.gitignore
+!/README.md
+!/.streamlit/
+!/dashboard/
+!/Hasil_Sepatu_ML_colab/
+!/Dataset_Sepatu_Drive/
+!/contoh_data/
+!/docs/
+!/Poster - Klasifikasi tingkat kesulitan pembersihan sepatu.png
+!/Klasifikasi_Kesulitan_Cuci_Sepatu.ipynb
+!/Laporan_Tugas_Klasifikasi_Kesulitan_Cuci_Sepatu.docx
+
+# file sementara di dalam folder yang disertakan
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

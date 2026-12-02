@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48">
+  <rect x="1" y="2" width="44" height="44" rx="12" fill="#FFFFFF"/>
+  <g transform="translate(9 11)" fill="none" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 20h24a2 2 0 0 0 2-2v-1.5c0-2.2-1.6-3.4-4-4l-6-1.6-3.6-5.4A2 2 0 0 0 12.7 4.6L9 6 7 4H3.5A1.5 1.5 0 0 0 2 5.5z"/>
+    <path d="M2 15h26M12 9l2 2M15 7.5l2 2"/>
+  </g>
+  <text x="56" y="21" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">ShoeClean ML</text>
+  <text x="56" y="39" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#FFFFFF" fill-opacity="0.8">Republik Bersih · Malang</text>
+</svg>

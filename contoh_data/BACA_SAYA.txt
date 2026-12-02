@@ -1,0 +1,9 @@
+Contoh data untuk dashboard (semua dari data uji, tidak pernah dipakai melatih model).
+
+single_test/ : 9 foto (3 Easy, 3 Medium, 3 Hard). Unggah satu per satu di menu Single test.
+               Easy_124, Medium_021, dan Hard_002 sengaja dipilih karena model terbaik ragu
+               (keyakinan < 70%), sehingga muncul peringatan 'petugas perlu mengecek sepatu'.
+batch_test/  : 30 foto (10 Easy, 10 Medium, 10 Hard). Pilih semua lalu unggah sekaligus di menu Batch test.
+
+Nama file diawali label aktual (Easy_, Medium_, Hard_), sehingga dashboard otomatis
+menampilkan apakah prediksi benar dan menghitung akurasinya.
