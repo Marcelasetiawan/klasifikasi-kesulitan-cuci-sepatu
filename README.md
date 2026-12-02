@@ -24,7 +24,7 @@ Republik Bersih menentukan harga cuci sepatu dari tiga level kesulitan: Easy, Me
 
 ## Poster
 
-![Poster Klasifikasi Tingkat Kesulitan Pembersihan Sepatu](Poster%20-%20Klasifikasi%20tingkat%20kesulitan%20pembersihan%20sepatu.png)
+![Poster A0 Klasifikasi Tingkat Kesulitan Pembersihan Sepatu](Poster%20A0%20%C2%B7%20Klasifikasi%20tingkat%20kesulitan%20pembersihan%20sepatu.png)
 
 Poster berukuran A0 portrait (841 × 1189 mm) dan berisi:
 
@@ -204,7 +204,7 @@ Buka http://localhost:8501 di browser. Saat pertama kali memakai model berbasis 
 ```
 ├── Klasifikasi_Kesulitan_Cuci_Sepatu.ipynb        notebook Google Colab lengkap
 ├── Laporan_Tugas_Klasifikasi_Kesulitan_Cuci_Sepatu.docx
-├── Poster - Klasifikasi tingkat kesulitan pembersihan sepatu.png
+├── Poster A0 · Klasifikasi tingkat kesulitan pembersihan sepatu.png
 ├── dashboard/                                     dashboard Streamlit
 │   ├── streamlit_app.py                           file utama
 │   ├── app_pages/                                 halaman-halaman dashboard
