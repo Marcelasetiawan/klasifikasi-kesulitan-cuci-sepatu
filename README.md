@@ -8,7 +8,7 @@ Republik Bersih menentukan harga cuci sepatu dari tiga level kesulitan: Easy, Me
 **Program Studi:** Informatika, Fakultas Teknik, Universitas Muhammadiyah Malang<br>
 **Dosen pengampu:** Setio Basuki, MT., Ph.D.
 
-> Dashboard online: _(tautan Streamlit menyusul)_
+> **Dashboard online:** https://ml-klasifikasi-kesulitan-cuci-sepatu.streamlit.app/
 
 ---
 
@@ -114,6 +114,8 @@ Data dibagi dengan StratifiedGroupKFold (seed 42) sebelum augmentasi, sehingga s
 ## Dashboard
 
 Dashboard dibuat dengan Streamlit dan menjalankan semua 20 model hasil pelatihan di Google Colab. Hasil prediksinya sama dengan hasil di Colab; batch test pada 135 foto uji dengan model terbaik memberikan akurasi 80,74%.
+
+Coba langsung di **https://ml-klasifikasi-kesulitan-cuci-sepatu.streamlit.app/**. Kalau aplikasi sedang tidur karena lama tidak dibuka, klik tombol untuk membangunkannya dan tunggu sebentar.
 
 | Halaman | Isi |
 |---|---|
