@@ -6,7 +6,7 @@ tersedia secara bawaan di Streamlit (banner, kartu KPI berikon, daftar batang se
 from __future__ import annotations
 
 import html
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 import streamlit as st
 
@@ -48,8 +48,11 @@ def _svg(nama: str, ukuran: int = 20) -> str:
     return f'<span class="msr" style="font-size:{ukuran + 2}px">{MATERIAL[nama]}</span>'
 
 
+WIB = timezone(timedelta(hours=7))   # Malang memakai WIB (UTC+7); server deploy biasanya memakai UTC
+
+
 def tanggal_id(d: date | None = None) -> str:
-    d = d or date.today()
+    d = d or datetime.now(WIB).date()
     return f"{HARI[d.weekday()]}, {d.day} {BULAN[d.month - 1]} {d.year}"
 
 
