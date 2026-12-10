@@ -51,7 +51,7 @@ with kanan, st.container(border=True, key="tint_ungu_d2"):
                        "val F1": st.column_config.ProgressColumn("F1 val", min_value=0, max_value=1, format="%.3f"),
                        "Terbaik": st.column_config.CheckboxColumn()},
     )
-    st.caption(f"Konfigurasi {terbaik} (learning rate lebih kecil) memberi F1 validasi tertinggi dan dipakai untuk pelatihan penuh.")
+    st.caption(f"Konfigurasi {terbaik} memberi F1 validasi tertinggi dan dipakai untuk pelatihan penuh.")
 
 # ---------------------------------------------------------------- galeri per tahap
 st.subheader("Galeri visualisasi", divider="gray")

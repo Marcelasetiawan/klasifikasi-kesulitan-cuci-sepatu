@@ -57,22 +57,22 @@ Akurasi uji seluruh model:
 
 | Pendekatan | Model | Original | Augmented |
 |---|---|---|---|
-| I. Fitur + SVM | Fitur 1: Sobel | 50,4% | 50,4% |
+| I. Fitur + SVM | Fitur 1: Sobel | 48,9% | 50,4% |
 | | Fitur 2: Sobel + Canny + Laplacian | 53,3% | 56,3% |
-| | Fitur 3: Fitur 2 + warna | 61,5% | 62,2% |
-| | Fitur 4: klasik ditingkatkan (GrabCut) | 86,7% | 82,2% |
-| | Fitur 5: embedding DINOv2 | 85,9% | 85,9% |
-| II. CNN | CNN dari nol | 65,2% | 74,1% |
-| III. Transfer learning | ResNet-50 | 85,2% | 78,5% |
+| | Fitur 3: Fitur 2 + warna | 61,5% | 61,5% |
+| | Fitur 4: klasik ditingkatkan (GrabCut) | 87,4% | 81,5% |
+| | Fitur 5: embedding DINOv2 | 84,4% | 85,9% |
+| II. CNN | CNN dari nol | 65,2% | 64,4% |
+| III. Transfer learning | ResNet-50 | 84,4% | 79,3% |
 | | MobileNetV3-Large | 79,3% | 77,0% |
-| | EfficientNet-B0 | 77,0% | 80,7% |
-| IV. LoRA | LoRA DINOv2 | 80,0% | 82,2% |
+| | EfficientNet-B0 | 76,3% | 80,7% |
+| IV. LoRA | LoRA DINOv2 | 80,0% | 83,7% |
 
 Temuan utama:
 
-- Augmentasi menaikkan akurasi 5 model, menurunkan 3, dan 2 tetap. Kenaikan terbesar terjadi pada CNN dari nol (+8,9 poin).
-- Memisahkan sepatu dari latar dengan GrabCut menaikkan fitur klasik dari 61,5% (Fitur 3) menjadi 86,7% (Fitur 4).
-- LoRA mencapai 82,2% dengan hanya 297.219 parameter yang dilatih (1,33% dari 22,36 juta).
+- Augmentasi menaikkan akurasi 5 model, menurunkan 4, dan 1 tetap. Kenaikan terbesar terjadi pada EfficientNet-B0 (+4,4 poin), penurunan terbesar pada Fitur 4 (−5,9 poin).
+- Memisahkan sepatu dari latar dengan GrabCut menaikkan fitur klasik dari 61,5% (Fitur 3) menjadi 87,4% (Fitur 4).
+- LoRA mencapai 83,7% dengan hanya 297.219 parameter yang dilatih (1,33% dari 22,36 juta).
 - Medium adalah kelas paling sulit (akurasi 65,9% pada model terbaik), karena kondisinya berada di antara Easy dan Hard.
 
 ---
@@ -100,7 +100,7 @@ Data dibagi dengan StratifiedGroupKFold (seed 42) sebelum augmentasi, sehingga s
 2. **Augmentasi:** hanya pada data latih, berupa flip horizontal, rotasi ±15° + zoom, perspektif, dan Gaussian noise. Setiap foto latih mendapat satu salinan.
 3. **Pelatihan:** sepuluh model dari empat pendekatan, masing-masing dilatih dengan data Original dan data Augmented:
    - **I. Fitur + SVM:** lima set fitur (Sobel; Sobel + Canny + Laplacian; ditambah warna HSV/Lab; GrabCut + Sobel kanal a*/b* + Gabor + LBP; embedding DINOv2) yang diklasifikasikan SVM dengan GridSearchCV.
-   - **II. CNN dari nol:** lima konfigurasi hyper-parameter (K1–K5). Konfigurasi terbaik K2: learning rate 0,0003, dropout 0,4, batch 32, weight decay 0,0001.
+   - **II. CNN dari nol:** lima konfigurasi hyper-parameter (K1–K5). Konfigurasi terbaik K1: learning rate 0,001, dropout 0,4, batch 32, weight decay 0,0001.
    - **III. Transfer learning:** ResNet-50, MobileNetV3-Large, dan EfficientNet-B0 pra-latih ImageNet yang di-fine-tune.
    - **IV. LoRA:** adaptasi low-rank pada DINOv2-small.
 4. **Evaluasi:** akurasi, precision, recall, F1-macro, confusion matrix, persentase salah dua level, Grad-CAM, dan attention map.
@@ -202,7 +202,7 @@ Buka http://localhost:8501 di browser. Saat pertama kali memakai model berbasis 
 ## Isi repositori
 
 ```
-├── Klasifikasi_Kesulitan_Cuci_Sepatu.ipynb        notebook Google Colab lengkap
+├── Klasifikasi_Kesulitan_Cuci_Sepatu_colab_fix.ipynb   notebook Google Colab lengkap
 ├── Laporan_Tugas_Klasifikasi_Kesulitan_Cuci_Sepatu.docx
 ├── Poster A0 · Klasifikasi tingkat kesulitan pembersihan sepatu.png
 ├── dashboard/                                     dashboard Streamlit

@@ -145,7 +145,9 @@ with st.container(border=True, key="tint_toska_b_ring"):
     st.dataframe(ring, hide_index=True, width="stretch", column_config={
         "Akurasi batch": st.column_config.ProgressColumn(min_value=0, max_value=1, format="percent",
                                                         help="Dihitung dari foto yang memiliki label aktual"),
-        "Akurasi uji (Colab)": st.column_config.NumberColumn(format="percent", help="Akurasi model pada 135 citra uji saat evaluasi di notebook"),
+        "Akurasi uji (Colab)": st.column_config.NumberColumn(format="percent", help="Akurasi model pada 135 citra uji saat evaluasi di notebook. Hasil di dashboard bisa "
+                                                                       "selisih 1–2 foto karena versi library pembaca & pengolah gambar di Colab "
+                                                                       "berbeda dengan di server dashboard."),
     })
     st.download_button("Unduh semua hasil (CSV)", df.drop(columns=["Foto"], errors="ignore").to_csv(index=False).encode("utf-8"),
                        file_name="hasil_batch_test.csv", mime="text/csv", icon=":material/download:", key="bt_unduh")

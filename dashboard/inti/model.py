@@ -1,6 +1,6 @@
 """Preprocessing, ekstraksi fitur, dan pemuatan model.
 
-Semua fungsi di sini disalin dari notebook Klasifikasi_Kesulitan_Cuci_Sepatu.ipynb agar input ke model
+Semua fungsi di sini disalin dari notebook Klasifikasi_Kesulitan_Cuci_Sepatu_colab_fix.ipynb agar input ke model
 sama persis dengan saat pelatihan di Google Colab.
 """
 from __future__ import annotations

@@ -43,14 +43,14 @@ with kiri, st.container(border=True, key="tint_biru_a1"):
 
 with kanan, st.container(border=True, key="tint_ungu_a2"):
     st.markdown("**Ringkasan**")
-    naik, turun = pv[pv["Arah"] == "Naik"], pv[pv["Arah"] == "Turun"]
-    cnn = pv.set_index("kunci").loc["cnn_scratch"]
+    naik, turun, tetap = pv[pv["Arah"] == "Naik"], pv[pv["Arah"] == "Turun"], pv[pv["Arah"] == "Tetap"]
+    atas, bawah = pv.loc[pv["Perubahan"].idxmax()], pv.loc[pv["Perubahan"].idxmin()]
     st.markdown(
-        f"- Augmentasi **menaikkan** akurasi pada **{len(naik)} model** dan **menurunkan** pada **{len(turun)} model**.\n"
-        f"- Kenaikan terbesar: **CNN dari nol** ({cnn['Akurasi Original']:.1%} → {cnn['Akurasi Augmented']:.1%}). "
-        "Model tanpa pengetahuan awal paling butuh variasi data.\n"
-        "- Model pra-latih (ResNet-50, MobileNetV3, DINOv2) sudah belajar variasi posisi/sudut dari jutaan citra, "
-        "sehingga tambahan augmentasi tidak banyak membantu.\n"
+        f"- Augmentasi **menaikkan** akurasi pada **{len(naik)} model**, **menurunkan** pada **{len(turun)} model**"
+        + (f", dan **tetap** pada **{len(tetap)} model**" if len(tetap) else "") + ".\n"
+        f"- Kenaikan terbesar: **{atas['Model']}** ({atas['Akurasi Original']:.1%} → {atas['Akurasi Augmented']:.1%}).\n"
+        f"- Penurunan terbesar: **{bawah['Model']}** ({bawah['Akurasi Original']:.1%} → {bawah['Akurasi Augmented']:.1%}).\n"
+        "- Jadi efek augmentasi bergantung pada model; tidak selalu menaikkan hasil.\n"
         "- Data uji hanya 135 citra: perubahan 2–4 poin setara 3–6 citra, masih bisa dipengaruhi variasi acak pelatihan."
     )
 
@@ -67,6 +67,44 @@ with st.container(border=True, key="tint_toska_a3"):
             "F1-macro Augmented": st.column_config.NumberColumn(format="%.3f"),
         },
     )
+
+# ---------------------------------------------------------------- visualisasi per kelas (10 model, Original vs Augmented)
+st.subheader("Visualisasi per kelas: seluruh model, Original vs Augmented", divider="gray")
+st.caption("Bagian A: Fitur 1–5 pada satu foto latih asli dan salinan augmentasinya. "
+           "Bagian B: Grad-CAM (CNN dan transfer learning), attention (LoRA), dan prediksi kelima model SVM pada satu foto uji, "
+           "dengan baris atas model Original dan baris bawah model Augmented. Teks hijau = prediksi benar, merah = salah.")
+PER_KELAS = {
+    "Easy": ("15_visual_semua_easy.png",
+             "Pada foto uji Easy, kesepuluh model menebak benar pada kedua skenario. Grad-CAM EfficientNet-B0 jatuh pada bagian depan sepatu."),
+    "Medium": ("15_visual_semua_medium.png",
+               "Pada foto uji Medium, CNN Original benar tetapi CNN Augmented menebak Hard, dan Fitur 1 Original juga salah; model lain benar. "
+               "Perhatian model transfer learning banyak mengarah ke lantai di sekitar sepatu."),
+    "Hard": ("15_visual_semua_hard.png",
+             "Pada foto uji Hard, kesepuluh model menebak benar pada kedua skenario. Fitur 4 hanya menghitung area sepatu, "
+             "sedangkan Fitur 1–3 ikut menangkap garis lantai."),
+}
+for tab, (kelas, (f, ket)) in zip(st.tabs(list(PER_KELAS)), PER_KELAS.items()):
+    with tab, st.container(border=True, key=f"tint_{dict(Easy='hijau', Medium='oranye', Hard='pink')[kelas]}_kelas_{kelas.lower()}"):
+        if (GAMBAR / f).exists():
+            st.image(str(GAMBAR / f), width="stretch")
+            st.caption(ket)
+        else:
+            st.warning(f"Gambar `{f}` tidak ditemukan di folder hasil.")
+
+# ---------------------------------------------------------------- visualisasi tiap model (16_visual_model_01..10)
+st.subheader("Visualisasi tiap model: Original vs Augmented", divider="gray")
+st.caption("Satu gambar untuk setiap model. Kiri: apa yang dilihat model pada 2 foto uji per kelas (SVM Fitur 1–5 = peta fitur, "
+           "CNN dan transfer learning = Grad-CAM, LoRA = attention), baris atas model Original dan baris bawah model Augmented; "
+           "bingkai hijau = prediksi benar, merah = salah. Kanan: akurasi per kelas pada seluruh 135 foto uji.")
+TIAP_MODEL = ["Fitur 1: Sobel", "Fitur 2: + Canny + Laplacian", "Fitur 3: + warna", "Fitur 4: klasik ditingkatkan",
+              "Fitur 5: DINOv2 + SVM", "CNN dari nol", "ResNet-50", "MobileNetV3", "EfficientNet-B0", "LoRA DINOv2"]
+pilih_m = st.selectbox("Pilih model", TIAP_MODEL, index=8, key="aug_tiap_model")
+f = f"16_visual_model_{TIAP_MODEL.index(pilih_m) + 1:02d}.png"
+with st.container(border=True, key="tint_ungu_a5"):
+    if (GAMBAR / f).exists():
+        st.image(str(GAMBAR / f), width="stretch")
+    else:
+        st.warning(f"Gambar `{f}` tidak ditemukan di folder hasil.")
 
 # ---------------------------------------------------------------- visual
 st.subheader("Visualisasi", divider="gray")
