@@ -21,7 +21,7 @@ TEKS, ABU, GARIS = "#1F1F1F", "#5A5A5A", "#D9D2D0"
 # nama warna lama tetap dipakai halaman, tetapi nilainya sudah palet poster
 WARNA = {
     "ungu": MARUN, "biru": "#4A5568", "hijau": "#4E8A5B", "oranye": "#C9932B", "merah": "#B3263A",
-    "kuning": "#C9932B", "pink": "#C0687A", "toska": MARUN, "langit": "#4A5568",
+    "kuning": "#C9932B", "pink": "#C0687A", "toska": "#2F7A78", "langit": "#4A6FA5",
 }
 
 # ikon garis sederhana (viewBox 24)
@@ -110,15 +110,15 @@ CSS = """
 
 /* ---------- kartu angka (seperti kotak 900 / 3 / 70/15/15 di poster) ---------- */
 .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
-.kpi { background: #FBF4F3; border: 1px solid #E4D3D4; border-top: 4px solid #7A1C2B; border-radius: 6px; padding: .9rem 1rem 1rem;
+.kpi { background: #F6E5E7; border: 1px solid #E5CBCF; border-top: 4px solid #7A1C2B; border-radius: 6px; padding: .9rem 1rem 1rem;
   display: flex; flex-direction: column; gap: .2rem; min-height: 128px; }
 .kpi .atas { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
 .kpi .judul { color: #5A5A5A; font-size: .84rem; font-weight: 600; }
-.kpi .ikon { color: #7A1C2B; flex: none; opacity: .8; }
+.kpi .ikon { color: #7A1C2B; flex: none; opacity: .85; }
 .kpi .nilai { font-size: 1.7rem; font-weight: 700; color: #7A1C2B; line-height: 1.15; }
-.kpi .nilai.kecil { font-size: 1.12rem; padding: .3rem 0 .15rem; color: #1F1F1F; }
+.kpi .nilai.kecil { font-size: 1.12rem; padding: .3rem 0 .15rem; }
 .kpi .ket { color: #5A5A5A; font-size: .8rem; }
-.kpi .bar { height: 5px; background: rgba(255,255,255,.75); border-radius: 3px; margin-top: auto; overflow: hidden; }
+.kpi .bar { height: 5px; background: rgba(255,255,255,.8); border-radius: 3px; margin-top: auto; overflow: hidden; }
 .kpi .bar i { display: block; height: 100%; border-radius: 3px; }
 
 /* ---------- daftar batang ---------- */
@@ -174,7 +174,17 @@ def _css_tint() -> str:    # st.metric dan expander (galeri gambar) dibuat serag
             '{ font-weight: 700 !important; color: #7A1C2B !important; }'
             '[data-testid="stMain"] [data-testid="stExpander"] details { background: #F6E5E7; border: 1px solid #E5CBCF !important; '
             'border-top: 3px solid #7A1C2B !important; border-radius: 6px; }'
+            + _css_warna_kotak() +
             "</style>")
+
+
+def _css_warna_kotak() -> str:
+    """Kotak ber-key tint_<warna>_... diberi latar tipis sesuai warnanya, agar tiap kotak tidak sama semua."""
+    aturan = []
+    for nama, w in WARNA.items():
+        aturan.append(f'[class*="st-key-tint_{nama}_"] {{ background: color-mix(in srgb, {w} 9%, #FFFFFF); '
+                      f'border-color: color-mix(in srgb, {w} 26%, #FFFFFF) !important; border-top-color: {w} !important; }}')
+    return "".join(aturan)
 
 def pasang_css() -> None:
     st.html(CSS + _css_tint())
@@ -199,12 +209,12 @@ def kartu_kpi(daftar: list[dict]) -> None:
     """daftar berisi dict: judul, nilai, ket, ikon, warna, persen (0-1), kecil (opsional)."""
     isi = []
     for k in daftar:
-        w = WARNA[k["warna"]]
+        w = WARNA.get(k.get("warna", "ungu"), MARUN)
         persen = max(0.0, min(1.0, float(k.get("persen", 1.0))))
         isi.append(f"""
-<div class="kpi" style="background:color-mix(in srgb, {w} 13%, #FFFFFF);border-color:color-mix(in srgb, {w} 30%, #FFFFFF);border-top-color:{w}"><div class="atas"><div class="judul">{html.escape(k['judul'])}</div>
+<div class="kpi" style="background:color-mix(in srgb, {w} 12%, #FFFFFF);border-color:color-mix(in srgb, {w} 28%, #FFFFFF);border-top-color:{w}"><div class="atas"><div class="judul">{html.escape(k['judul'])}</div>
 <div class="ikon" style="color:{w}">{_svg(k['ikon'], 18)}</div></div>
-<div class="nilai{' kecil' if k.get('kecil') else ''}" style="color:{w if w != WARNA['kuning'] else '#9A6E1C'}">{html.escape(str(k['nilai']))}</div>
+<div class="nilai{' kecil' if k.get('kecil') else ''}" style="color:{w}">{html.escape(str(k['nilai']))}</div>
 <div class="ket">{html.escape(k.get('ket', ''))}</div>
 <div class="bar"><i style="width:{persen * 100:.1f}%;background:{w}"></i></div></div>""")
     st.html(f'<div class="kpi-grid">{"".join(isi)}</div>')
@@ -228,8 +238,11 @@ def legenda(baris: list[tuple[str, str, str]]) -> None:
 
 def langkah(daftar: list[tuple[str, str]]) -> None:
     isi = []
+    urutan = ["biru", "oranye", "hijau", "pink", "toska"]   # tiap langkah beda warna
     for i, (j, k) in enumerate(daftar, 1):
-        isi.append(f'<div><div class="no">{i}</div><b>{html.escape(j)}</b><span>{html.escape(k)}</span></div>')
+        w = WARNA[urutan[(i - 1) % len(urutan)]]
+        isi.append(f'<div style="background:color-mix(in srgb, {w} 14%, #FFFFFF);border-top:3px solid {w}">'
+                   f'<div class="no" style="color:{w}">{i}</div><b>{html.escape(j)}</b><span>{html.escape(k)}</span></div>')
     isi = "".join(isi)
     st.html(f'<div class="langkah">{isi}</div>')
 

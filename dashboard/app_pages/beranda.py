@@ -47,7 +47,7 @@ st.space("small")
 
 # ---------------------------------------------------------------- pembagian data & peringkat model
 kiri, kanan = st.columns([0.45, 0.55], gap="medium")
-with kiri, st.container(border=True, key="kartu_split", height="stretch"):
+with kiri, st.container(border=True, key="tint_biru_split", height="stretch"):
     st.markdown("**Pembagian data**")
     st.caption("Split 70/15/15 per kelas, augmentasi hanya pada data latih")
     sp = pd.DataFrame([{"Subset": n, "Jumlah": df_[s]["Total"]} for s, n in
@@ -67,7 +67,7 @@ with kiri, st.container(border=True, key="kartu_split", height="stretch"):
         T.legenda([(w, n, f"{j} · {T.persen_id(j / total)}") for w, n, j in zip(warna_sp, sp["Subset"], sp["Jumlah"])]
                   + [("#C0687A", "Latih Augmented", f"{df_['train_augmented']['Total']}")])
 
-with kanan, st.container(border=True, key="kartu_peringkat", height="stretch"):
+with kanan, st.container(border=True, key="tint_oranye_peringkat", height="stretch"):
     st.markdown("**10 hasil akurasi uji tertinggi**")
     st.caption("Dari 20 model (10 model × skenario Original dan Augmented)")
     top = hasil.sort_values(["Akurasi", "F1 validasi"], ascending=False).head(10)
@@ -78,7 +78,7 @@ with kanan, st.container(border=True, key="kartu_peringkat", height="stretch"):
 st.space("small")
 
 # ---------------------------------------------------------------- alur sistem
-with st.container(border=True, key="kartu_alur"):
+with st.container(border=True, key="tint_ungu_alur"):
     st.markdown("**Cara kerja sistem**")
     T.langkah([
         ("Input foto", "Unggah, ambil dari kamera, atau pilih contoh data uji."),
@@ -90,7 +90,7 @@ with st.container(border=True, key="kartu_alur"):
 
 # ---------------------------------------------------------------- model yang dipakai
 st.space("small")
-with st.container(border=True, key="kartu_model"):
+with st.container(border=True, key="tint_langit_model"):
     with st.container(horizontal=True, vertical_alignment="center"):
         st.markdown("**Model yang digunakan**")
         st.space("stretch")
@@ -109,7 +109,7 @@ with st.container(border=True, key="kartu_model"):
 # ---------------------------------------------------------------- performa ringkas per kelas
 st.space("small")
 kiri, kanan = st.columns([0.55, 0.45], gap="medium")
-with kiri, st.container(border=True, key="kartu_ori_aug", height="stretch"):
+with kiri, st.container(border=True, key="tint_pink_ori_aug", height="stretch"):
     st.markdown("**Akurasi uji: Original vs Augmented**")
     st.caption("Pengaruh augmentasi data latih pada setiap model")
     urutan = [m.label.split(":")[0] for m in L.MODEL]
@@ -123,7 +123,7 @@ with kiri, st.container(border=True, key="kartu_ori_aug", height="stretch"):
         tooltip=["Model", "Eksperimen", alt.Tooltip("Akurasi:Q", format=".1%"), alt.Tooltip("F1-macro:Q", format=".3f")])
     st.altair_chart(grafik.properties(height=alt.Step(11), background="transparent"), width="stretch")
 
-with kanan, st.container(border=True, key="kartu_kelas", height="stretch"):
+with kanan, st.container(border=True, key="tint_toska_kelas", height="stretch"):
     st.markdown(f"**Akurasi per kelas model terbaik**")
     st.caption(f"{terbaik.label} [{eksp_terbaik}] pada 135 citra uji")
     T.daftar_batang([(k, "", tb[f"Akurasi {k}"], T.persen_id(tb[f"Akurasi {k}"]), L.WARNA_KELAS[k]) for k in KELAS])

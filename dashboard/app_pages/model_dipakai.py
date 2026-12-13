@@ -52,11 +52,12 @@ for t, kel in zip(tab, PENDEKATAN):
         judul, isi = PENDEKATAN[kel]
         st.markdown(f"#### :{WARNA_TEKS[kel]}[{judul}]")
         st.caption(isi)
-        for m in [m for m in L.MODEL if m.kelompok == kel]:
+        for urut, m in enumerate([m for m in L.MODEL if m.kelompok == kel]):
             d = L.DESKRIPSI[m.kunci]
             ho = R["model"][f"{m.dasar} [Original]"]
             ha = R["model"][f"{m.dasar} [Augmented]"]
-            with st.container(border=True, key=f"tint_{L.TINT_KELOMPOK[kel]}_m_{m.kunci}"):
+            warna_kotak = ["biru", "oranye", "hijau", "pink", "toska"][urut % 5]   # tiap kotak model beda warna
+            with st.container(border=True, key=f"tint_{warna_kotak}_m_{m.kunci}"):
                 kiri, kanan = st.columns([0.6, 0.4], gap="medium")
                 with kiri:
                     with st.container(horizontal=True, vertical_alignment="center"):
