@@ -83,7 +83,7 @@ CSS = """
 
 /* ---------- kotak (container ber-key kartu_* / tint_*): putih, garis tipis, garis atas marun seperti poster ---------- */
 [class*="st-key-kartu"], [class*="st-key-tint_"] { background: #F6E5E7; border: 1px solid #E5CBCF !important;
-  border-radius: 6px; }
+  border-radius: 14px !important; }
 
 /* ---------- header halaman: pita marun seperti judul poster ---------- */
 .hdr { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
@@ -101,7 +101,7 @@ CSS = """
 
 /* ---------- banner: kotak putih dengan garis kiri marun ---------- */
 .banner { background-color: #F3E3E5; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='240' viewBox='0 0 420 240'%3E%3Ccircle cx='430' cy='-20' r='120' fill='%237A1C2B' fill-opacity='0.07'/%3E%3Ccircle cx='430' cy='-20' r='175' fill='none' stroke='%237A1C2B' stroke-opacity='0.14' stroke-width='2'/%3E%3Ccircle cx='430' cy='-20' r='230' fill='none' stroke='%237A1C2B' stroke-opacity='0.09' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right top;
-  border: 1px solid #E2C9CC; border-radius: 6px; padding: 1.2rem 1.4rem; }
+  border: 1px solid #E2C9CC; border-radius: 14px; padding: 1.2rem 1.4rem; }
 .banner .tgl { font-size: .78rem; font-weight: 700; color: #7A1C2B; }
 .banner h2 { color: #1F1F1F; font-size: 1.35rem; font-weight: 700; margin: .35rem 0 .3rem; padding: 0; line-height: 1.3; }
 .banner p { margin: 0; color: #5A5A5A; font-size: .93rem; max-width: 900px; }
@@ -109,16 +109,17 @@ CSS = """
 .banner .tag span { background: #7A1C2B; color: #FFFFFF; border-radius: 4px; padding: .18rem .6rem; font-size: .78rem; font-weight: 600; }
 
 /* ---------- kartu angka (seperti kotak 900 / 3 / 70/15/15 di poster) ---------- */
-.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
-.kpi { background: #F6E5E7; border: 1px solid #E5CBCF; border-radius: 6px; padding: .9rem 1rem 1rem;
-  display: flex; flex-direction: column; gap: .2rem; min-height: 128px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.kpi { background: #F6E5E7; border: 1px solid #E5CBCF; border-radius: 14px; padding: 1.1rem 1.3rem 1.2rem;
+  display: flex; flex-direction: column; gap: .25rem; min-height: 150px; }
 .kpi .atas { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
-.kpi .judul { color: #5A5A5A; font-size: .84rem; font-weight: 600; }
-.kpi .ikon { color: #7A1C2B; flex: none; opacity: .85; }
-.kpi .nilai { font-size: 1.7rem; font-weight: 700; color: #7A1C2B; line-height: 1.15; }
-.kpi .nilai.kecil { font-size: 1.12rem; padding: .3rem 0 .15rem; }
-.kpi .ket { color: #5A5A5A; font-size: .8rem; }
-.kpi .bar { height: 5px; background: rgba(255,255,255,.8); border-radius: 3px; margin-top: auto; overflow: hidden; }
+.kpi .judul { color: #4A5568; font-size: .9rem; font-weight: 700; }
+.kpi .ikon { color: #FFFFFF; flex: none; width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; }
+.kpi .nilai { font-size: 2rem; font-weight: 800; color: #1F1F1F; line-height: 1.1; margin-top: -.2rem; }
+.kpi .nilai.kecil { font-size: 1.35rem; padding: .35rem 0 .2rem; }
+.kpi .ket { color: #5A5A5A; font-size: .85rem; }
+.kpi .bar { height: 6px; background: rgba(0,0,0,.06); border-radius: 3px; margin-top: auto; overflow: hidden; }
 .kpi .bar i { display: block; height: 100%; border-radius: 3px; }
 
 /* ---------- daftar batang ---------- */
@@ -138,7 +139,7 @@ CSS = """
 
 /* ---------- langkah: kotak pink muda bernomor seperti langkah preprocessing di poster ---------- */
 .langkah { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-.langkah > div { background: #F0DADD; border-radius: 6px; padding: .85rem 1rem; }
+.langkah > div { background: #F0DADD; border-radius: 12px; padding: .85rem 1rem; }
 .langkah .no { font-size: 1.5rem; font-weight: 700; color: #7A1C2B; line-height: 1; margin-bottom: .45rem; }
 .langkah b { display: block; font-size: .9rem; color: #5C1420; margin-bottom: .15rem; }
 .langkah span { font-size: .8rem; color: #5A5A5A; }
@@ -169,11 +170,11 @@ def _css_tint() -> str:    # st.metric dan expander (galeri gambar) dibuat serag
             f'[data-testid="stMain"] {{ background-color: #F5EFEE; background-image: url("data:image/svg+xml,{latar}"); '
             'background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; }'
             '[data-testid="stMain"] [data-testid="stMetric"] { background: #F6E5E7; border: 1px solid #E5CBCF !important; '
-            'border-radius: 6px; }'
+            'border-radius: 14px; }'
             '[data-testid="stMain"] [data-testid="stMetricValue"], [data-testid="stMain"] [data-testid="stMetricValue"] * '
             '{ font-weight: 700 !important; color: #7A1C2B !important; }'
             '[data-testid="stMain"] [data-testid="stExpander"] details { background: #F6E5E7; border: 1px solid #E5CBCF !important; '
-            'border-radius: 6px; }'
+            'border-radius: 14px; }'
             + _css_warna_kotak() +
             "</style>")
 
@@ -212,9 +213,9 @@ def kartu_kpi(daftar: list[dict]) -> None:
         w = WARNA.get(k.get("warna", "ungu"), MARUN)
         persen = max(0.0, min(1.0, float(k.get("persen", 1.0))))
         isi.append(f"""
-<div class="kpi" style="background:color-mix(in srgb, {w} 12%, #FFFFFF);border-color:color-mix(in srgb, {w} 28%, #FFFFFF)"><div class="atas"><div class="judul">{html.escape(k['judul'])}</div>
-<div class="ikon" style="color:{w}">{_svg(k['ikon'], 18)}</div></div>
-<div class="nilai{' kecil' if k.get('kecil') else ''}" style="color:{w}">{html.escape(str(k['nilai']))}</div>
+<div class="kpi" style="background:color-mix(in srgb, {w} 9%, #FFFFFF);border-color:color-mix(in srgb, {w} 30%, #FFFFFF)"><div class="atas"><div class="judul">{html.escape(k['judul'])}</div>
+<div class="ikon" style="background:{w}">{_svg(k['ikon'], 22)}</div></div>
+<div class="nilai{' kecil' if k.get('kecil') else ''}">{html.escape(str(k['nilai']))}</div>
 <div class="ket">{html.escape(k.get('ket', ''))}</div>
 <div class="bar"><i style="width:{persen * 100:.1f}%;background:{w}"></i></div></div>""")
     st.html(f'<div class="kpi-grid">{"".join(isi)}</div>')
