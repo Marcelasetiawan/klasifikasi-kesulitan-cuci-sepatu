@@ -6,6 +6,7 @@ tersedia secara bawaan di Streamlit (banner, kartu KPI berikon, daftar batang se
 from __future__ import annotations
 
 import html
+from urllib.parse import quote
 from datetime import date, datetime, timedelta, timezone
 
 import streamlit as st
@@ -81,7 +82,7 @@ CSS = """
 .st-key-st_unggah [data-testid="stBaseButton-borderlessIcon"] { display: none; }
 
 /* ---------- kotak (container ber-key kartu_* / tint_*): putih, garis tipis, garis atas marun seperti poster ---------- */
-[class*="st-key-kartu"], [class*="st-key-tint_"] { background: #FFFFFF; border: 1px solid #D9D2D0 !important;
+[class*="st-key-kartu"], [class*="st-key-tint_"] { background: #FBF4F3; border: 1px solid #E4D3D4 !important;
   border-top: 4px solid #7A1C2B !important; border-radius: 6px; }
 
 /* ---------- header halaman: pita marun seperti judul poster ---------- */
@@ -89,6 +90,9 @@ CSS = """
   background: #7A1C2B; padding: .95rem 0; margin-bottom: .6rem;
   box-shadow: 0 0 0 100vmax #7A1C2B; clip-path: inset(0 -100vmax 0 -100vmax); }
 .hdr > div:first-child { flex: 1 1 0; min-width: 260px; }
+/* ruang kanan untuk tombol Fork / GitHub milik Streamlit Cloud */
+.hdr .chip { margin-right: 120px; }
+/* latar halaman: lengkungan besar pudar (gambar SVG dibuat di LATAR_LENGKUNG, dipasang lewat _css_tint) */
 .hdr h1 { font-size: 1.5rem; font-weight: 700; margin: 0; padding: 0; color: #FFFFFF; line-height: 1.25; }
 .hdr p { margin: .2rem 0 0; color: rgba(255,255,255,.85); font-size: .92rem; }
 .hdr .chip { flex: none; text-align: right; color: #FFFFFF; }
@@ -96,16 +100,17 @@ CSS = """
 .hdr .chip span { font-size: .76rem; opacity: .85; }
 
 /* ---------- banner: kotak putih dengan garis kiri marun ---------- */
-.banner { background: #FFFFFF; border: 1px solid #D9D2D0; border-left: 6px solid #7A1C2B; border-radius: 6px; padding: 1.2rem 1.4rem; }
+.banner { background-color: #F3E3E5; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='240' viewBox='0 0 420 240'%3E%3Ccircle cx='430' cy='-20' r='120' fill='%237A1C2B' fill-opacity='0.07'/%3E%3Ccircle cx='430' cy='-20' r='175' fill='none' stroke='%237A1C2B' stroke-opacity='0.14' stroke-width='2'/%3E%3Ccircle cx='430' cy='-20' r='230' fill='none' stroke='%237A1C2B' stroke-opacity='0.09' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right top;
+  border: 1px solid #E2C9CC; border-left: 6px solid #7A1C2B; border-radius: 6px; padding: 1.2rem 1.4rem; }
 .banner .tgl { font-size: .78rem; font-weight: 700; color: #7A1C2B; }
 .banner h2 { color: #1F1F1F; font-size: 1.35rem; font-weight: 700; margin: .35rem 0 .3rem; padding: 0; line-height: 1.3; }
 .banner p { margin: 0; color: #5A5A5A; font-size: .93rem; max-width: 900px; }
 .banner .tag { display: inline-flex; gap: .4rem; flex-wrap: wrap; margin-top: .8rem; }
-.banner .tag span { background: #F2E6E8; color: #5C1420; border-radius: 4px; padding: .18rem .6rem; font-size: .78rem; font-weight: 600; }
+.banner .tag span { background: #7A1C2B; color: #FFFFFF; border-radius: 4px; padding: .18rem .6rem; font-size: .78rem; font-weight: 600; }
 
 /* ---------- kartu angka (seperti kotak 900 / 3 / 70/15/15 di poster) ---------- */
 .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
-.kpi { background: #FFFFFF; border: 1px solid #D9D2D0; border-top: 4px solid #7A1C2B; border-radius: 6px; padding: .9rem 1rem 1rem;
+.kpi { background: #FBF4F3; border: 1px solid #E4D3D4; border-top: 4px solid #7A1C2B; border-radius: 6px; padding: .9rem 1rem 1rem;
   display: flex; flex-direction: column; gap: .2rem; min-height: 128px; }
 .kpi .atas { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
 .kpi .judul { color: #5A5A5A; font-size: .84rem; font-weight: 600; }
@@ -113,7 +118,7 @@ CSS = """
 .kpi .nilai { font-size: 1.7rem; font-weight: 700; color: #7A1C2B; line-height: 1.15; }
 .kpi .nilai.kecil { font-size: 1.12rem; padding: .3rem 0 .15rem; color: #1F1F1F; }
 .kpi .ket { color: #5A5A5A; font-size: .8rem; }
-.kpi .bar { height: 5px; background: #EDEAE9; border-radius: 3px; margin-top: auto; overflow: hidden; }
+.kpi .bar { height: 5px; background: #EADCDC; border-radius: 3px; margin-top: auto; overflow: hidden; }
 .kpi .bar i { display: block; height: 100%; border-radius: 3px; }
 
 /* ---------- daftar batang ---------- */
@@ -121,7 +126,7 @@ CSS = """
 .blist .row { display: grid; grid-template-columns: minmax(120px, 1.25fr) 1.6fr 56px; align-items: center; gap: .8rem; font-size: .86rem; }
 .blist .nm { color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .blist .nm small { color: #8A8280; }
-.blist .trk { height: 10px; background: #EDEAE9; border-radius: 0 3px 3px 0; overflow: hidden; }
+.blist .trk { height: 10px; background: #EADCDC; border-radius: 0 3px 3px 0; overflow: hidden; }
 .blist .trk i { display: block; height: 100%; border-radius: 0 3px 3px 0; }
 .blist .v { text-align: right; font-weight: 700; color: #1F1F1F; }
 
@@ -133,7 +138,7 @@ CSS = """
 
 /* ---------- langkah: kotak pink muda bernomor seperti langkah preprocessing di poster ---------- */
 .langkah { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-.langkah > div { background: #F2E6E8; border-radius: 6px; padding: .85rem 1rem; }
+.langkah > div { background: #F0DADD; border-radius: 6px; padding: .85rem 1rem; }
 .langkah .no { font-size: 1.5rem; font-weight: 700; color: #7A1C2B; line-height: 1; margin-bottom: .45rem; }
 .langkah b { display: block; font-size: .9rem; color: #5C1420; margin-bottom: .15rem; }
 .langkah span { font-size: .8rem; color: #5A5A5A; }
@@ -146,14 +151,33 @@ CSS = """
 """
 
 
-def _css_tint() -> str:
-    # st.metric dan expander (galeri gambar) dibuat seragam: putih, garis tipis, garis atas marun
+# motif latar: bidang lengkung besar warna pink-marun pudar di atas dan bawah, ditambah garis lengkung tipis
+# (mirip lengkungan di poster pink). Diregangkan ke seluruh layar dan tidak ikut bergeser saat di-scroll.
+LATAR_LENGKUNG = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'>
+<path d='M0 0H1440V250C1210 340 1000 160 740 230C480 300 270 185 0 270Z' fill='#E9CFD3' fill-opacity='.5'/>
+<path d='M0 0H1440V170C1170 255 950 95 700 160C440 225 230 120 0 185Z' fill='#DDB3BA' fill-opacity='.32'/>
+<path d='M0 310C300 225 520 360 800 285C1060 215 1250 330 1440 270' fill='none' stroke='#7A1C2B' stroke-opacity='.13' stroke-width='2'/>
+<path d='M1440 300C1300 330 1230 430 1260 520C1290 610 1380 640 1440 620Z' fill='#E9CFD3' fill-opacity='.55'/>
+<path d='M0 380C120 360 210 430 200 520C190 610 90 650 0 640Z' fill='#E9CFD3' fill-opacity='.5'/>
+<path d='M0 470C260 400 470 560 730 480C990 400 1180 540 1440 460' fill='none' stroke='#7A1C2B' stroke-opacity='.1' stroke-width='2'/>
+<path d='M0 560C300 500 520 640 790 570C1050 505 1240 610 1440 560' fill='none' stroke='#C0687A' stroke-opacity='.18' stroke-width='3'/>
+<path d='M1440 900V640C1270 575 1110 730 940 790C800 840 690 880 610 900Z' fill='#E9CFD3' fill-opacity='.6'/>
+<path d='M1440 900V760C1320 725 1190 820 1080 900Z' fill='#DDB3BA' fill-opacity='.4'/>
+<path d='M0 900V690C140 640 260 760 400 900Z' fill='#E9CFD3' fill-opacity='.55'/>
+<path d='M480 900C680 760 900 860 1100 710C1240 605 1350 650 1440 580' fill='none' stroke='#7A1C2B' stroke-opacity='.1' stroke-width='2'/>
+</svg>"""
+
+
+def _css_tint() -> str:    # st.metric dan expander (galeri gambar) dibuat seragam: putih, garis tipis, garis atas marun
+    latar = quote(" ".join(LATAR_LENGKUNG.split()), safe=":/='.,- ")
     return ("<style>"
-            '[data-testid="stMain"] [data-testid="stMetric"] { background: #FFFFFF; border: 1px solid #D9D2D0 !important; '
+            f'[data-testid="stMain"] {{ background-color: #F5EFEE; background-image: url("data:image/svg+xml,{latar}"); '
+            'background-size: 100% 100%; background-attachment: fixed; background-repeat: no-repeat; }'
+            '[data-testid="stMain"] [data-testid="stMetric"] { background: #FBF4F3; border: 1px solid #E4D3D4 !important; '
             'border-top: 4px solid #7A1C2B !important; border-radius: 6px; }'
             '[data-testid="stMain"] [data-testid="stMetricValue"], [data-testid="stMain"] [data-testid="stMetricValue"] * '
             '{ font-weight: 700 !important; color: #7A1C2B !important; }'
-            '[data-testid="stMain"] [data-testid="stExpander"] details { background: #FFFFFF; border: 1px solid #D9D2D0 !important; '
+            '[data-testid="stMain"] [data-testid="stExpander"] details { background: #FBF4F3; border: 1px solid #E4D3D4 !important; '
             'border-top: 3px solid #7A1C2B !important; border-radius: 6px; }'
             "</style>")
 

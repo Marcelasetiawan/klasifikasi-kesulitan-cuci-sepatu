@@ -2,8 +2,8 @@
 [theme]
 base = "light"
 primaryColor = "#7A1C2B"
-backgroundColor = "#F6F4F3"
-secondaryBackgroundColor = "#FFFFFF"
+backgroundColor = "#FBF4F3"   # latar halaman diatur di tampilan.py; nilai ini dipakai tombol, tabel, dan widget
+secondaryBackgroundColor = "#F6E9EA"
 textColor = "#1F1F1F"
 borderColor = "#D9D2D0"
 showWidgetBorder = true
