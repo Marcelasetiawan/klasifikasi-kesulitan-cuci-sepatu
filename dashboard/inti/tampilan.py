@@ -83,7 +83,7 @@ CSS = """
 
 /* ---------- kotak (container ber-key kartu_* / tint_*): putih, garis tipis, garis atas marun seperti poster ---------- */
 [class*="st-key-kartu"], [class*="st-key-tint_"] { background: #F6E5E7; border: 1px solid #E5CBCF !important;
-  border-top: 4px solid #7A1C2B !important; border-radius: 6px; }
+  border-radius: 6px; }
 
 /* ---------- header halaman: pita marun seperti judul poster ---------- */
 .hdr { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
@@ -101,7 +101,7 @@ CSS = """
 
 /* ---------- banner: kotak putih dengan garis kiri marun ---------- */
 .banner { background-color: #F3E3E5; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='240' viewBox='0 0 420 240'%3E%3Ccircle cx='430' cy='-20' r='120' fill='%237A1C2B' fill-opacity='0.07'/%3E%3Ccircle cx='430' cy='-20' r='175' fill='none' stroke='%237A1C2B' stroke-opacity='0.14' stroke-width='2'/%3E%3Ccircle cx='430' cy='-20' r='230' fill='none' stroke='%237A1C2B' stroke-opacity='0.09' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right top;
-  border: 1px solid #E2C9CC; border-left: 6px solid #7A1C2B; border-radius: 6px; padding: 1.2rem 1.4rem; }
+  border: 1px solid #E2C9CC; border-radius: 6px; padding: 1.2rem 1.4rem; }
 .banner .tgl { font-size: .78rem; font-weight: 700; color: #7A1C2B; }
 .banner h2 { color: #1F1F1F; font-size: 1.35rem; font-weight: 700; margin: .35rem 0 .3rem; padding: 0; line-height: 1.3; }
 .banner p { margin: 0; color: #5A5A5A; font-size: .93rem; max-width: 900px; }
@@ -110,7 +110,7 @@ CSS = """
 
 /* ---------- kartu angka (seperti kotak 900 / 3 / 70/15/15 di poster) ---------- */
 .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
-.kpi { background: #F6E5E7; border: 1px solid #E5CBCF; border-top: 4px solid #7A1C2B; border-radius: 6px; padding: .9rem 1rem 1rem;
+.kpi { background: #F6E5E7; border: 1px solid #E5CBCF; border-radius: 6px; padding: .9rem 1rem 1rem;
   display: flex; flex-direction: column; gap: .2rem; min-height: 128px; }
 .kpi .atas { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
 .kpi .judul { color: #5A5A5A; font-size: .84rem; font-weight: 600; }
@@ -169,11 +169,11 @@ def _css_tint() -> str:    # st.metric dan expander (galeri gambar) dibuat serag
             f'[data-testid="stMain"] {{ background-color: #F5EFEE; background-image: url("data:image/svg+xml,{latar}"); '
             'background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; }'
             '[data-testid="stMain"] [data-testid="stMetric"] { background: #F6E5E7; border: 1px solid #E5CBCF !important; '
-            'border-top: 4px solid #7A1C2B !important; border-radius: 6px; }'
+            'border-radius: 6px; }'
             '[data-testid="stMain"] [data-testid="stMetricValue"], [data-testid="stMain"] [data-testid="stMetricValue"] * '
             '{ font-weight: 700 !important; color: #7A1C2B !important; }'
             '[data-testid="stMain"] [data-testid="stExpander"] details { background: #F6E5E7; border: 1px solid #E5CBCF !important; '
-            'border-top: 3px solid #7A1C2B !important; border-radius: 6px; }'
+            'border-radius: 6px; }'
             + _css_warna_kotak() +
             "</style>")
 
@@ -183,7 +183,7 @@ def _css_warna_kotak() -> str:
     aturan = []
     for nama, w in WARNA.items():
         aturan.append(f'[class*="st-key-tint_{nama}_"] {{ background: color-mix(in srgb, {w} 9%, #FFFFFF); '
-                      f'border-color: color-mix(in srgb, {w} 26%, #FFFFFF) !important; border-top-color: {w} !important; }}')
+                      f'border-color: color-mix(in srgb, {w} 26%, #FFFFFF) !important; }}')
     return "".join(aturan)
 
 def pasang_css() -> None:
@@ -212,7 +212,7 @@ def kartu_kpi(daftar: list[dict]) -> None:
         w = WARNA.get(k.get("warna", "ungu"), MARUN)
         persen = max(0.0, min(1.0, float(k.get("persen", 1.0))))
         isi.append(f"""
-<div class="kpi" style="background:color-mix(in srgb, {w} 12%, #FFFFFF);border-color:color-mix(in srgb, {w} 28%, #FFFFFF);border-top-color:{w}"><div class="atas"><div class="judul">{html.escape(k['judul'])}</div>
+<div class="kpi" style="background:color-mix(in srgb, {w} 12%, #FFFFFF);border-color:color-mix(in srgb, {w} 28%, #FFFFFF)"><div class="atas"><div class="judul">{html.escape(k['judul'])}</div>
 <div class="ikon" style="color:{w}">{_svg(k['ikon'], 18)}</div></div>
 <div class="nilai{' kecil' if k.get('kecil') else ''}" style="color:{w}">{html.escape(str(k['nilai']))}</div>
 <div class="ket">{html.escape(k.get('ket', ''))}</div>
@@ -241,7 +241,7 @@ def langkah(daftar: list[tuple[str, str]]) -> None:
     urutan = ["biru", "oranye", "hijau", "pink", "toska"]   # tiap langkah beda warna
     for i, (j, k) in enumerate(daftar, 1):
         w = WARNA[urutan[(i - 1) % len(urutan)]]
-        isi.append(f'<div style="background:color-mix(in srgb, {w} 14%, #FFFFFF);border-top:3px solid {w}">'
+        isi.append(f'<div style="background:color-mix(in srgb, {w} 14%, #FFFFFF);border:1px solid color-mix(in srgb, {w} 26%, #FFFFFF)">'
                    f'<div class="no" style="color:{w}">{i}</div><b>{html.escape(j)}</b><span>{html.escape(k)}</span></div>')
     isi = "".join(isi)
     st.html(f'<div class="langkah">{isi}</div>')
