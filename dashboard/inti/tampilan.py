@@ -82,7 +82,7 @@ CSS = """
 .st-key-st_unggah [data-testid="stBaseButton-borderlessIcon"] { display: none; }
 
 /* ---------- kotak (container ber-key kartu_* / tint_*): putih, garis tipis, garis atas marun seperti poster ---------- */
-[class*="st-key-kartu"], [class*="st-key-tint_"] { background: #FBF4F3; border: 1px solid #E4D3D4 !important;
+[class*="st-key-kartu"], [class*="st-key-tint_"] { background: #F6E5E7; border: 1px solid #E5CBCF !important;
   border-top: 4px solid #7A1C2B !important; border-radius: 6px; }
 
 /* ---------- header halaman: pita marun seperti judul poster ---------- */
@@ -118,7 +118,7 @@ CSS = """
 .kpi .nilai { font-size: 1.7rem; font-weight: 700; color: #7A1C2B; line-height: 1.15; }
 .kpi .nilai.kecil { font-size: 1.12rem; padding: .3rem 0 .15rem; color: #1F1F1F; }
 .kpi .ket { color: #5A5A5A; font-size: .8rem; }
-.kpi .bar { height: 5px; background: #EADCDC; border-radius: 3px; margin-top: auto; overflow: hidden; }
+.kpi .bar { height: 5px; background: rgba(255,255,255,.75); border-radius: 3px; margin-top: auto; overflow: hidden; }
 .kpi .bar i { display: block; height: 100%; border-radius: 3px; }
 
 /* ---------- daftar batang ---------- */
@@ -151,17 +151,12 @@ CSS = """
 """
 
 
-# motif latar: bidang lengkung besar warna pink-marun pudar di atas dan bawah, ditambah garis lengkung tipis
+# motif latar: bidang lengkung besar warna pink-marun pudar di atas dan bawah saja, ditambah garis lengkung tipis
 # (mirip lengkungan di poster pink). Proporsinya dijaga (tidak melar) dan tidak ikut bergeser saat di-scroll.
 LATAR_LENGKUNG = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'>
 <path d='M0 0H1440V230C1210 310 1000 150 740 215C480 280 270 170 0 250Z' fill='#E9CFD3' fill-opacity='.5'/>
 <path d='M0 0H1440V150C1170 230 950 80 700 140C440 205 230 105 0 165Z' fill='#DDB3BA' fill-opacity='.3'/>
 <path d='M0 290C300 205 520 340 800 265C1060 195 1250 310 1440 250' fill='none' stroke='#7A1C2B' stroke-opacity='.12' stroke-width='2'/>
-<path d='M540 380C590 290 760 270 880 320C1000 370 1060 450 1010 540C960 630 800 660 680 620C560 580 490 470 540 380Z' fill='#E9CFD3' fill-opacity='.42'/>
-<path d='M500 375C560 260 780 235 920 300C1060 365 1120 470 1050 575C980 680 790 705 650 655C510 605 440 490 500 375Z' fill='none' stroke='#C0687A' stroke-opacity='.22' stroke-width='2.5'/>
-<path d='M300 420C330 370 420 360 470 400C520 440 505 510 450 530C395 550 320 530 300 480C290 455 290 440 300 420Z' fill='#DDB3BA' fill-opacity='.3'/>
-<path d='M1120 600C1160 555 1250 560 1280 610C1310 660 1280 720 1220 730C1160 740 1110 700 1110 655C1110 630 1110 615 1120 600Z' fill='#DDB3BA' fill-opacity='.3'/>
-<path d='M0 560C280 500 480 640 760 575C1030 512 1230 620 1440 560' fill='none' stroke='#7A1C2B' stroke-opacity='.08' stroke-width='2'/>
 <path d='M1440 900V680C1270 620 1110 760 940 815C800 860 690 890 610 900Z' fill='#E9CFD3' fill-opacity='.55'/>
 <path d='M0 900V720C150 670 280 790 420 900Z' fill='#E9CFD3' fill-opacity='.5'/>
 <path d='M460 900C680 780 900 870 1100 740C1240 650 1350 690 1440 630' fill='none' stroke='#7A1C2B' stroke-opacity='.1' stroke-width='2'/>
@@ -173,11 +168,11 @@ def _css_tint() -> str:    # st.metric dan expander (galeri gambar) dibuat serag
     return ("<style>"
             f'[data-testid="stMain"] {{ background-color: #F5EFEE; background-image: url("data:image/svg+xml,{latar}"); '
             'background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; }'
-            '[data-testid="stMain"] [data-testid="stMetric"] { background: #FBF4F3; border: 1px solid #E4D3D4 !important; '
+            '[data-testid="stMain"] [data-testid="stMetric"] { background: #F6E5E7; border: 1px solid #E5CBCF !important; '
             'border-top: 4px solid #7A1C2B !important; border-radius: 6px; }'
             '[data-testid="stMain"] [data-testid="stMetricValue"], [data-testid="stMain"] [data-testid="stMetricValue"] * '
             '{ font-weight: 700 !important; color: #7A1C2B !important; }'
-            '[data-testid="stMain"] [data-testid="stExpander"] details { background: #FBF4F3; border: 1px solid #E4D3D4 !important; '
+            '[data-testid="stMain"] [data-testid="stExpander"] details { background: #F6E5E7; border: 1px solid #E5CBCF !important; '
             'border-top: 3px solid #7A1C2B !important; border-radius: 6px; }'
             "</style>")
 
@@ -207,9 +202,9 @@ def kartu_kpi(daftar: list[dict]) -> None:
         w = WARNA[k["warna"]]
         persen = max(0.0, min(1.0, float(k.get("persen", 1.0))))
         isi.append(f"""
-<div class="kpi"><div class="atas"><div class="judul">{html.escape(k['judul'])}</div>
-<div class="ikon">{_svg(k['ikon'], 18)}</div></div>
-<div class="nilai{' kecil' if k.get('kecil') else ''}">{html.escape(str(k['nilai']))}</div>
+<div class="kpi" style="background:color-mix(in srgb, {w} 13%, #FFFFFF);border-color:color-mix(in srgb, {w} 30%, #FFFFFF);border-top-color:{w}"><div class="atas"><div class="judul">{html.escape(k['judul'])}</div>
+<div class="ikon" style="color:{w}">{_svg(k['ikon'], 18)}</div></div>
+<div class="nilai{' kecil' if k.get('kecil') else ''}" style="color:{w if w != WARNA['kuning'] else '#9A6E1C'}">{html.escape(str(k['nilai']))}</div>
 <div class="ket">{html.escape(k.get('ket', ''))}</div>
 <div class="bar"><i style="width:{persen * 100:.1f}%;background:{w}"></i></div></div>""")
     st.html(f'<div class="kpi-grid">{"".join(isi)}</div>')
