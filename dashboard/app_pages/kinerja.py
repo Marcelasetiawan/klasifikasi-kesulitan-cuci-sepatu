@@ -50,7 +50,7 @@ with st.container(border=True, key="tint_biru_k1"):
     )
     fmt = ".0%" if metrik in ("Akurasi", "Salah 2 level") else ".2f"
     grafik = dasar.mark_bar(cornerRadiusEnd=3) + dasar.mark_text(align="left", dx=3, fontSize=11).encode(
-        text=alt.Text(f"{metrik}:Q", format=fmt), color=alt.value("#334155"))
+        text=alt.Text(f"{metrik}:Q", format=fmt), color=alt.value("#1F1F1F"))
     st.altair_chart(grafik.properties(background="transparent", height=alt.Step(15 if eksp == "Keduanya" else 26)), width="stretch")
     if metrik == "Salah 2 level":
         st.caption("Semakin kecil semakin baik: persentase sepatu Easy yang diprediksi Hard atau sebaliknya (kesalahan harga paling mahal).")
@@ -95,12 +95,12 @@ with kiri, st.container(border=True, key="tint_toska_k3"):
     peta = alt.Chart(dcm).mark_rect(cornerRadius=4).encode(
         x=alt.X("Prediksi:N", sort=KELAS, axis=alt.Axis(orient="top", labelAngle=0)),
         y=alt.Y("Aktual:N", sort=KELAS),
-        color=alt.Color("Persen baris:Q", scale=alt.Scale(scheme="teals", domain=[0, 1]), legend=None),
+        color=alt.Color("Persen baris:Q", scale=alt.Scale(range=["#FFFFFF", "#7A1C2B"], domain=[0, 1]), legend=None),
         tooltip=["Aktual", "Prediksi", "Jumlah", alt.Tooltip("Persen baris:Q", format=".0%")],
     )
     angka = alt.Chart(dcm).mark_text(fontSize=18, fontWeight=600).encode(
         x=alt.X("Prediksi:N", sort=KELAS), y=alt.Y("Aktual:N", sort=KELAS), text="Jumlah:Q",
-        color=alt.condition("datum['Persen baris'] > 0.5", alt.value("white"), alt.value("#0F172A")))
+        color=alt.condition("datum['Persen baris'] > 0.5", alt.value("white"), alt.value("#1F1F1F")))
     st.altair_chart((peta + angka).properties(background="transparent", height=280), width="stretch")
     benar = sum(cm[i][i] for i in range(3))
     st.caption(f"Diagonal = prediksi benar ({benar} dari {sum(map(sum, cm))} citra). "
@@ -113,7 +113,7 @@ with kanan, st.container(border=True, key="tint_oranye_k4"):
         x=alt.X("Kelas:N", sort=KELAS, title=None, axis=alt.Axis(labelAngle=0)),
         xOffset=alt.XOffset("Ukuran:N"),
         y=alt.Y("Nilai:Q", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%"), title=None),
-        color=alt.Color("Ukuran:N", scale=alt.Scale(range=["#0E7490", "#94A3B8"]), legend=alt.Legend(orient="top", title=None)),
+        color=alt.Color("Ukuran:N", scale=alt.Scale(range=["#7A1C2B", "#A9A19F"]), legend=alt.Legend(orient="top", title=None)),
         tooltip=["Kelas", "Ukuran", alt.Tooltip("Nilai:Q", format=".1%")],
     )
     st.altair_chart(batang.properties(background="transparent", height=230), width="stretch")

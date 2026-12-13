@@ -34,11 +34,11 @@ def peta_confusion(df: pd.DataFrame) -> alt.Chart:
     kotak = alt.Chart(d).mark_rect(cornerRadius=6).encode(
         x=alt.X("Prediksi:N", sort=KELAS, axis=alt.Axis(orient="top", labelAngle=0, title="Prediksi")),
         y=alt.Y("Aktual:N", sort=KELAS, title="Aktual"),
-        color=alt.Color("Persen baris:Q", scale=alt.Scale(scheme="blues", domain=[0, 1]), legend=None),
+        color=alt.Color("Persen baris:Q", scale=alt.Scale(range=["#FFFFFF", "#7A1C2B"], domain=[0, 1]), legend=None),
         tooltip=["Aktual", "Prediksi", "Jumlah", alt.Tooltip("Persen baris:Q", format=".0%")])
     angka = alt.Chart(d).mark_text(fontSize=20, fontWeight=800).encode(
         x=alt.X("Prediksi:N", sort=KELAS), y=alt.Y("Aktual:N", sort=KELAS), text="Jumlah:Q",
-        color=alt.condition("datum['Persen baris'] > 0.5", alt.value("white"), alt.value("#0F172A")))
+        color=alt.condition("datum['Persen baris'] > 0.5", alt.value("white"), alt.value("#1F1F1F")))
     return (kotak + angka).properties(height=270, background="transparent")
 
 

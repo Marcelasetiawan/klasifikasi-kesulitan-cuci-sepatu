@@ -7,7 +7,7 @@ from inti import tampilan as T
 R = L.ringkasan()
 hasil = L.tabel_hasil()
 terbaik, eksp_terbaik = L.model_terbaik()
-WARNA_TEKS = {"I. Fitur + SVM": "blue", "II. Deep learning": "orange", "III. Transfer learning": "green", "IV. LoRA": "violet"}
+WARNA_TEKS = {"I. Fitur + SVM": "blue", "II. Deep learning": "red", "III. Transfer learning": "orange", "IV. LoRA": "violet"}
 PENDEKATAN = {
     "I. Fitur + SVM": ("Klasik: fitur citra + SVM",
                        "Fitur dihitung dengan filter (Sobel, Canny, Laplacian), warna, tekstur, atau embedding DINOv2, "
@@ -28,7 +28,7 @@ T.header("Model yang dipakai", "Sepuluh model dari empat pendekatan, masing-masi
 T.kartu_kpi([
     dict(judul=kel, nilai=f"{sum(m.kelompok == kel for m in L.MODEL)} model", ket=PENDEKATAN[kel][0], ikon=ik, warna=w,
          persen=hasil[hasil["Kelompok"] == kel]["Akurasi"].max())
-    for kel, ik, w in zip(PENDEKATAN, ["grid", "lapis", "kilau", "target"], ["biru", "oranye", "hijau", "ungu"])
+    for kel, ik, w in zip(PENDEKATAN, ["grid", "lapis", "kilau", "target"], ["biru", "merah", "oranye", "pink"])
 ])
 st.caption("Batang di bawah kartu menunjukkan akurasi uji tertinggi pada pendekatan tersebut.")
 
@@ -36,10 +36,10 @@ with st.container(border=True, key="tint_toska_skenario"):
     st.markdown("**Skenario eksperimen**")
     a, b = st.columns(2)
     with a:
-        st.markdown(":blue[**Original**]")
+        st.markdown("**Original**")
         st.caption(f"Model dilatih dengan {R['data_folder']['train']['Total']} foto asli pada folder train.")
     with b:
-        st.markdown(":orange[**Augmented**]")
+        st.markdown(":red[**Augmented**]")
         st.caption(f"Model dilatih dengan {R['data_folder']['train_augmented']['Total']} foto: foto asli + satu salinan hasil "
                    "augmentasi (flip, rotasi ±15° + zoom, perspektif, Gaussian noise) per foto.")
     st.caption(f"Kedua skenario divalidasi dan diuji pada data yang sama: {R['data_folder']['val']['Total']} foto validasi "
@@ -62,7 +62,7 @@ for t, kel in zip(tab, PENDEKATAN):
                     with st.container(horizontal=True, vertical_alignment="center"):
                         st.markdown(f"**{m.label}**")
                         if m.kunci == terbaik.kunci:
-                            st.badge(f"Model terbaik ({eksp_terbaik})", icon=":material/trophy:", color="violet")
+                            st.badge(f"Model terbaik ({eksp_terbaik})", icon=":material/trophy:", color="red")
                     st.markdown(d["cara"])
                     with st.container(horizontal=True):
                         st.badge(d["input"], icon=":material/image:", color="gray")
@@ -76,9 +76,9 @@ for t, kel in zip(tab, PENDEKATAN):
                         "F1 validasi": [ho["val_f1"], ha["val_f1"]],
                     })
                     st.dataframe(tb, hide_index=True, width="stretch", column_config={
-                        "Akurasi uji": st.column_config.ProgressColumn(min_value=0, max_value=1, format="percent"),
-                        "F1-macro": st.column_config.NumberColumn(format="%.3f"),
-                        "F1 validasi": st.column_config.NumberColumn(format="%.3f"),
+                        "Akurasi uji": st.column_config.ProgressColumn(min_value=0, max_value=1, format="percent", width="small"),
+                        "F1-macro": st.column_config.NumberColumn("F1 uji", format="%.3f"),
+                        "F1 validasi": st.column_config.NumberColumn("F1 val", format="%.3f", help="F1-macro data validasi"),
                     })
                     sel = ha["akurasi"] - ho["akurasi"]
                     arah = "naik" if sel > 0.001 else ("turun" if sel < -0.001 else "tetap")

@@ -12,8 +12,8 @@ import streamlit as st
 from inti import model as M
 
 EKSPERIMEN = ["Original", "Augmented"]
-WARNA_KELAS = {"Easy": "#16A34A", "Medium": "#D97706", "Hard": "#DC2626"}
-WARNA_EKSP = {"Original": "#5B8DB8", "Augmented": "#E0A030"}
+WARNA_KELAS = {"Easy": "#4E8A5B", "Medium": "#D9A441", "Hard": "#B3263A"}   # sama dengan poster
+WARNA_EKSP = {"Original": "#A9A19F", "Augmented": "#7A1C2B"}   # abu = Original, marun = Augmented (poster)
 KRITERIA = {
     "Easy": "Sepatu bersih atau kotor biasa (debu, noda kecil).",
     "Medium": "Sepatu kotor berlumpur atau bernoda sedikit; butuh pembersihan lebih teliti.",
@@ -102,7 +102,7 @@ DESKRIPSI = {
         input="Tensor RGB 224 × 224"),
 }
 TINT_KELOMPOK = {"I. Fitur + SVM": "biru", "II. Deep learning": "oranye", "III. Transfer learning": "hijau", "IV. LoRA": "ungu"}
-WARNA_KELOMPOK = {"I. Fitur + SVM": "#2563EB", "II. Deep learning": "#EA580C", "III. Transfer learning": "#16A34A", "IV. LoRA": "#7C3AED"}
+WARNA_KELOMPOK = {"I. Fitur + SVM": "#4A5568", "II. Deep learning": "#7A1C2B", "III. Transfer learning": "#C9932B", "IV. LoRA": "#C0687A"}
 
 
 # ---------------------------------------------------------------- data hasil Colab

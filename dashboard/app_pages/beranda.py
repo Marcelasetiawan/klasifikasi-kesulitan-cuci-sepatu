@@ -1,4 +1,4 @@
-﻿import altair as alt
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -11,7 +11,7 @@ hasil = L.tabel_hasil()
 terbaik, eksp_terbaik = L.model_terbaik()
 tb = hasil.query("kunci == @terbaik.kunci and Eksperimen == @eksp_terbaik").iloc[0]
 ds, df_ = R["dataset"], R["data_folder"]
-WARNA_TEKS = {"I. Fitur + SVM": "blue", "II. Deep learning": "orange", "III. Transfer learning": "green", "IV. LoRA": "violet"}
+WARNA_TEKS = {"I. Fitur + SVM": "blue", "II. Deep learning": "red", "III. Transfer learning": "orange", "IV. LoRA": "violet"}
 
 T.header("Dashboard", "Gambaran umum dataset, model, dan performa klasifikasi tingkat kesulitan pembersihan sepatu")
 
@@ -52,7 +52,7 @@ with kiri, st.container(border=True, key="kartu_split", height="stretch"):
     st.caption("Split 70/15/15 per kelas, augmentasi hanya pada data latih")
     sp = pd.DataFrame([{"Subset": n, "Jumlah": df_[s]["Total"]} for s, n in
                        [("train", "Latih"), ("val", "Validasi"), ("test", "Uji")]])
-    warna_sp = ["#2563EB", "#F59E0B", "#16A34A"]
+    warna_sp = ["#7A1C2B", "#C9932B", "#4A5568"]
     a, b = st.columns([0.55, 0.45], vertical_alignment="center")
     with a:
         donat = alt.Chart(sp).mark_arc(innerRadius=70, outerRadius=105, cornerRadius=3, padAngle=0.01).encode(
@@ -60,12 +60,12 @@ with kiri, st.container(border=True, key="kartu_split", height="stretch"):
             color=alt.Color("Subset:N", scale=alt.Scale(domain=sp["Subset"].tolist(), range=warna_sp), legend=None),
             tooltip=["Subset", "Jumlah"])
         tengah = alt.Chart(pd.DataFrame({"t": [T.angka_id(total)], "s": ["citra"]}))
-        teks = tengah.mark_text(fontSize=26, fontWeight=800, color="#0F172A", dy=-8).encode(text="t:N") + \
-            tengah.mark_text(fontSize=12, color="#64748B", dy=16).encode(text="s:N")
+        teks = tengah.mark_text(fontSize=26, fontWeight=800, color="#1F1F1F", dy=-8).encode(text="t:N") + \
+            tengah.mark_text(fontSize=12, color="#5A5A5A", dy=16).encode(text="s:N")
         st.altair_chart((donat + teks).properties(height=230, background="transparent"), width="stretch")
     with b:
         T.legenda([(w, n, f"{j} · {T.persen_id(j / total)}") for w, n, j in zip(warna_sp, sp["Subset"], sp["Jumlah"])]
-                  + [("#94A3B8", "Latih Augmented", f"{df_['train_augmented']['Total']}")])
+                  + [("#C0687A", "Latih Augmented", f"{df_['train_augmented']['Total']}")])
 
 with kanan, st.container(border=True, key="kartu_peringkat", height="stretch"):
     st.markdown("**10 hasil akurasi uji tertinggi**")
@@ -73,7 +73,7 @@ with kanan, st.container(border=True, key="kartu_peringkat", height="stretch"):
     top = hasil.sort_values(["Akurasi", "F1 validasi"], ascending=False).head(10)
     T.daftar_batang([(r.Model.split(":")[0], f"[{r.Eksperimen}]", r.Akurasi, T.persen_id(r.Akurasi),
                       L.WARNA_KELOMPOK[r.Kelompok]) for r in top.itertuples()], maks=1.0)
-    st.caption("Warna batang: :blue[■] Klasik  :orange[■] CNN  :green[■] Transfer learning  :violet[■] LoRA")
+    st.caption("Warna batang: :blue[■] Klasik  :red[■] CNN  :orange[■] Transfer learning  :violet[■] LoRA")
 
 st.space("small")
 
@@ -118,7 +118,7 @@ with kiri, st.container(border=True, key="kartu_ori_aug", height="stretch"):
         y=alt.Y("Nama:N", sort=urutan, title=None, axis=alt.Axis(labelLimit=200)),
         yOffset=alt.YOffset("Eksperimen:N", sort=L.EKSPERIMEN),
         x=alt.X("Akurasi:Q", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%", title=None)),
-        color=alt.Color("Eksperimen:N", scale=alt.Scale(domain=L.EKSPERIMEN, range=["#2563EB", "#F59E0B"]),
+        color=alt.Color("Eksperimen:N", scale=alt.Scale(domain=L.EKSPERIMEN, range=[L.WARNA_EKSP[e] for e in L.EKSPERIMEN]),
                         legend=alt.Legend(orient="top", title=None)),
         tooltip=["Model", "Eksperimen", alt.Tooltip("Akurasi:Q", format=".1%"), alt.Tooltip("F1-macro:Q", format=".3f")])
     st.altair_chart(grafik.properties(height=alt.Step(11), background="transparent"), width="stretch")

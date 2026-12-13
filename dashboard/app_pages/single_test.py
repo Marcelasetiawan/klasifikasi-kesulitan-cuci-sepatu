@@ -101,7 +101,7 @@ with kanan:
         T.kotak_hasil(kelas, L.WARNA_KELAS[kelas], L.KRITERIA[kelas])
         with st.container(horizontal=True):
             st.badge(f"Rekomendasi paket {kelas}", icon=":material/local_laundry_service:", color=WARNA_BADGE[kelas])
-            st.badge(f"{info.label.split(':')[0]} · {eksp}", icon=":material/model_training:", color="blue")
+            st.badge(f"{info.label.split(':')[0]} · {eksp}", icon=":material/model_training:", color="red")
             if label_aktual is not None:
                 if label_aktual == kelas:
                     st.badge(f"Sesuai label aktual ({label_aktual})", icon=":material/check_circle:", color="green")
@@ -133,8 +133,8 @@ with kanan:
                 tooltip=["Kelas", alt.Tooltip("Probabilitas:Q", format=".1%")],
             )
             teks = grafik.mark_text(align="left", dx=5, fontWeight=700).encode(
-                text=alt.Text("Probabilitas:Q", format=".0%"), color=alt.value("#0F172A"))
-            aturan = alt.Chart(pd.DataFrame({"x": [ambang]})).mark_rule(strokeDash=[4, 3], color="#64748B").encode(x="x:Q")
+                text=alt.Text("Probabilitas:Q", format=".0%"), color=alt.value("#1F1F1F"))
+            aturan = alt.Chart(pd.DataFrame({"x": [ambang]})).mark_rule(strokeDash=[4, 3], color="#5A5A5A").encode(x="x:Q")
             st.altair_chart((grafik + teks + aturan).properties(height=135, background="transparent"), width="stretch")
             st.caption("Garis putus-putus = ambang keyakinan otomatis.")
 

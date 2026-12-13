@@ -33,12 +33,12 @@ with kiri, st.container(border=True, key="tint_biru_a1"):
     b = alt.Chart(pv).encode(
         y=alt.Y("Model:N", sort=urutan, title=None, axis=alt.Axis(labelLimit=260)),
         x=alt.X("Perubahan:Q", title="poin persentase", axis=alt.Axis(format="+.0%")),
-        color=alt.Color("Arah:N", scale=alt.Scale(domain=["Naik", "Tetap", "Turun"], range=["#16A34A", "#94A3B8", "#DC2626"]),
+        color=alt.Color("Arah:N", scale=alt.Scale(domain=["Naik", "Tetap", "Turun"], range=["#4E8A5B", "#A9A19F", "#B3263A"]),
                         legend=alt.Legend(orient="top", title=None)),
         tooltip=["Model", alt.Tooltip("Akurasi Original:Q", format=".1%"), alt.Tooltip("Akurasi Augmented:Q", format=".1%"),
                  alt.Tooltip("Perubahan:Q", format="+.1%")],
     )
-    nol = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color="#475569").encode(x="x:Q")
+    nol = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color="#5A5A5A").encode(x="x:Q")
     st.altair_chart((b.mark_bar(cornerRadius=3) + nol).properties(background="transparent", height=alt.Step(26)), width="stretch")
 
 with kanan, st.container(border=True, key="tint_ungu_a2"):
