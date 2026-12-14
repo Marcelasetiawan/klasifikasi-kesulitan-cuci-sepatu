@@ -91,7 +91,7 @@ CSS = """
 .st-key-st_unggah [data-testid="stBaseButton-borderlessIcon"] { display: none; }
 
 /* ---------- kotak (container ber-key kartu_* / tint_*): putih, garis tipis, garis atas marun seperti poster ---------- */
-[class*="st-key-kartu"], [class*="st-key-tint_"] { background: #F6E5E7; border: 1px solid #E5CBCF !important;
+[class*="st-key-kartu"], [class*="st-key-tint_"] { background: #FCF6F0; border: 1px solid #EBDCD2 !important; box-shadow: 0 4px 14px rgba(74,15,24,.06);
   border-radius: 14px !important; }
 
 /* ---------- header halaman: pita marun seperti judul poster ---------- */
@@ -113,7 +113,7 @@ CSS = """
   box-shadow: 0 10px 30px rgba(74,15,24,.25); }
 .hero .pill { display: inline-block; border: 1px solid #F0C873; color: #F0C873; border-radius: 30px; padding: .35rem 1rem;
   letter-spacing: .12em; font-size: .75rem; font-weight: 700; text-transform: uppercase; }
-.hero h2 { font-family: Georgia, "Times New Roman", serif; font-size: 2.55rem; line-height: 1.15; margin: 1rem 0 .8rem; padding: 0; color: #FFFFFF; font-weight: 700; }
+.hero h2 { font-family: Georgia, "Times New Roman", serif; font-size: 2.2rem; line-height: 1.2; margin: 1rem 0 .8rem; padding: 0; color: #FFFFFF; font-weight: 700; }
 .hero h2 em { font-style: normal; color: #F0C873; }
 .hero p { font-size: 1.02rem; line-height: 1.6; opacity: .92; max-width: 760px; margin: 0; }
 .hero .mini { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
@@ -136,17 +136,17 @@ CSS = """
 
 /* ---------- kartu angka (seperti kotak 900 / 3 / 70/15/15 di poster) ---------- */
 .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
-.kpi { background: #F6E5E7; border: 1px solid #E5CBCF; border-radius: 14px; padding: 1.1rem 1.3rem 1.2rem;
+.kpi { background: #FCF6F0; border: 1px solid #EBDCD2; box-shadow: 0 4px 14px rgba(74,15,24,.06); border-radius: 14px; padding: 1.1rem 1.3rem 1.2rem;
   display: flex; flex-direction: column; gap: .25rem; min-height: 150px; }
 .kpi .atas { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
 .kpi .judul { color: #4A5568; font-size: .9rem; font-weight: 700; }
-.kpi .ikon { color: #FFFFFF; flex: none; width: 44px; height: 44px; border-radius: 10px;
+.kpi .ikon { color: #FFFFFF; background: #7A1C2B; flex: none; width: 44px; height: 44px; border-radius: 10px;
   display: flex; align-items: center; justify-content: center; }
 .kpi .nilai { font-size: 2rem; font-weight: 800; color: #1F1F1F; line-height: 1.1; margin-top: -.2rem; }
 .kpi .nilai.kecil { font-size: 1.35rem; padding: .35rem 0 .2rem; }
 .kpi .ket { color: #5A5A5A; font-size: .85rem; }
 .kpi .bar { height: 6px; background: rgba(0,0,0,.06); border-radius: 3px; margin-top: auto; overflow: hidden; }
-.kpi .bar i { display: block; height: 100%; border-radius: 3px; }
+.kpi .bar i { display: block; height: 100%; border-radius: 3px; background: #7A1C2B; }
 
 /* ---------- daftar batang ---------- */
 .blist { display: flex; flex-direction: column; gap: .62rem; padding-top: .2rem; }
@@ -165,9 +165,10 @@ CSS = """
 
 /* ---------- langkah: kotak pink muda bernomor seperti langkah preprocessing di poster ---------- */
 .langkah { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-.langkah > div { background: #F0DADD; border-radius: 12px; padding: .85rem 1rem; }
-.langkah .no { font-size: 1.5rem; font-weight: 700; color: #7A1C2B; line-height: 1; margin-bottom: .45rem; }
-.langkah b { display: block; font-size: .9rem; color: #5C1420; margin-bottom: .15rem; }
+.langkah > div { background: #F7EDE6; border: 1px solid #EBDCD2; border-radius: 12px; padding: 1rem 1.1rem; }
+.langkah .no { width: 34px; height: 34px; border-radius: 50%; background: #7A1C2B; color: #FFFFFF; font-size: 1rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; margin-bottom: .7rem; }
+.langkah b { display: block; font-size: 1rem; color: #1F1F1F; margin-bottom: .25rem; }
 .langkah span { font-size: .8rem; color: #5A5A5A; }
 
 .hasil { border-radius: 6px; padding: 1.1rem 1.2rem; color: #fff; }
@@ -201,23 +202,15 @@ def _css_tint() -> str:    # latar halaman bermotif, st.metric dan expander dibu
             'background-repeat: no-repeat, repeat; background-attachment: fixed, local; }'
             f'.hero {{ background: url("{POLA_TERANG}"), radial-gradient(60% 90% at 85% 50%, rgba(217,164,65,.2), transparent 60%), '
             'linear-gradient(120deg, #4A0F18, #7A1C2B 70%, #5C1420); }'
-            '[data-testid="stMain"] [data-testid="stMetric"] { background: #F6E5E7; border: 1px solid #E5CBCF !important; '
+            '[data-testid="stMain"] [data-testid="stMetric"] { background: #FCF6F0; border: 1px solid #EBDCD2 !important; '
             'border-radius: 14px; }'
             '[data-testid="stMain"] [data-testid="stMetricValue"], [data-testid="stMain"] [data-testid="stMetricValue"] * '
             '{ font-weight: 700 !important; color: #7A1C2B !important; }'
-            '[data-testid="stMain"] [data-testid="stExpander"] details { background: #F6E5E7; border: 1px solid #E5CBCF !important; '
+            '[data-testid="stMain"] [data-testid="stExpander"] details { background: #FCF6F0; border: 1px solid #EBDCD2 !important; '
             'border-radius: 14px; }'
-            + _css_warna_kotak() +
             "</style>")
 
 
-def _css_warna_kotak() -> str:
-    """Kotak ber-key tint_<warna>_... diberi latar tipis sesuai warnanya, agar tiap kotak tidak sama semua."""
-    aturan = []
-    for nama, w in WARNA.items():
-        aturan.append(f'[class*="st-key-tint_{nama}_"] {{ background: color-mix(in srgb, {w} 9%, #FFFFFF); '
-                      f'border-color: color-mix(in srgb, {w} 26%, #FFFFFF) !important; }}')
-    return "".join(aturan)
 
 def pasang_css() -> None:
     st.html(CSS + _css_tint())
@@ -252,14 +245,13 @@ def kartu_kpi(daftar: list[dict]) -> None:
     """daftar berisi dict: judul, nilai, ket, ikon, warna, persen (0-1), kecil (opsional)."""
     isi = []
     for k in daftar:
-        w = WARNA.get(k.get("warna", "ungu"), MARUN)
-        persen = max(0.0, min(1.0, float(k.get("persen", 1.0))))
+        persen = max(0.0, min(1.0, float(k.get("persen", 1.0))))   # semua kartu satu warna: krem dengan aksen marun
         isi.append(f"""
-<div class="kpi" style="background:color-mix(in srgb, {w} 9%, #FFFFFF);border-color:color-mix(in srgb, {w} 30%, #FFFFFF)"><div class="atas"><div class="judul">{html.escape(k['judul'])}</div>
-<div class="ikon" style="background:{w}">{_svg(k['ikon'], 22)}</div></div>
+<div class="kpi"><div class="atas"><div class="judul">{html.escape(k['judul'])}</div>
+<div class="ikon">{_svg(k['ikon'], 22)}</div></div>
 <div class="nilai{' kecil' if k.get('kecil') else ''}">{html.escape(str(k['nilai']))}</div>
 <div class="ket">{html.escape(k.get('ket', ''))}</div>
-<div class="bar"><i style="width:{persen * 100:.1f}%;background:{w}"></i></div></div>""")
+<div class="bar"><i style="width:{persen * 100:.1f}%"></i></div></div>""")
     st.html(f'<div class="kpi-grid">{"".join(isi)}</div>')
 
 
@@ -281,11 +273,8 @@ def legenda(baris: list[tuple[str, str, str]]) -> None:
 
 def langkah(daftar: list[tuple[str, str]]) -> None:
     isi = []
-    urutan = ["biru", "oranye", "hijau", "pink", "toska"]   # tiap langkah beda warna
     for i, (j, k) in enumerate(daftar, 1):
-        w = WARNA[urutan[(i - 1) % len(urutan)]]
-        isi.append(f'<div style="background:color-mix(in srgb, {w} 14%, #FFFFFF);border:1px solid color-mix(in srgb, {w} 26%, #FFFFFF)">'
-                   f'<div class="no" style="color:{w}">{i}</div><b>{html.escape(j)}</b><span>{html.escape(k)}</span></div>')
+        isi.append(f'<div><div class="no">{i}</div><b>{html.escape(j)}</b><span>{html.escape(k)}</span></div>')
     isi = "".join(isi)
     st.html(f'<div class="langkah">{isi}</div>')
 

@@ -17,7 +17,7 @@ T.header("Dashboard", "Gambaran umum dataset, model, dan performa klasifikasi ti
 
 T.hero(
     "Klasifikasi citra · Laundry sepatu",
-    "Menilai [[tingkat kesulitan]] cuci sepatu cukup dari [[satu foto]]",
+    "Klasifikasi [[Tingkat Kesulitan]] Pembersihan Sepatu (Easy, Medium, Hard) Berbasis Citra",
     "Sistem memperkirakan level Easy, Medium, atau Hard dari foto sepatu untuk membantu petugas Republik Bersih "
     "memilih paket layanan dengan cepat dan konsisten. Tersedia 10 model dari empat pendekatan: fitur + SVM, CNN, "
     "transfer learning, dan LoRA DINOv2.",
