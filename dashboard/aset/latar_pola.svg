@@ -1,29 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
-  <!-- pola ulang: sepatu (marun), gelembung sabun dan kilau (emas), tetes air (marun) -->
-  <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <g stroke="#7A1C2B" stroke-opacity=".26">
-      <g transform="translate(14 22) scale(.62)">
-        <path d="M10 46V22C10 17 13.5 14 18 14H29C31 18 33 21 36 22L40 12C41 10 43.5 9 45.5 10.5L47 13L58 26C67 31 78 33 89 36C93 37.5 95 41 95 46Z" fill="#7A1C2B" fill-opacity=".07"/>
-        <path d="M6 46H97C98.5 46 99 47.5 99 49C99 52.5 96.5 55 93 55H10C7.5 55 6 53 6 50.5Z"/>
-        <path d="M37 20L44 18M40 23.5L48 20.5M43 27L52 23.5M22 40C34 31 48 31 62 37"/>
-      </g>
-      <path d="M60 128c0 0 12 14 12 22a12 12 0 0 1-24 0c0-8 12-22 12-22z" fill="#7A1C2B" fill-opacity=".06"/>
-      <g transform="translate(120 172) scale(.5) rotate(-12)">
-        <path d="M10 46V22C10 17 13.5 14 18 14H29C31 18 33 21 36 22L40 12C41 10 43.5 9 45.5 10.5L47 13L58 26C67 31 78 33 89 36C93 37.5 95 41 95 46Z" fill="#7A1C2B" fill-opacity=".07"/>
-        <path d="M6 46H97C98.5 46 99 47.5 99 49C99 52.5 96.5 55 93 55H10C7.5 55 6 53 6 50.5Z"/>
-      </g>
+  <!-- pola ulang tipis: sepatu, gelembung sabun, tetes air, kilau -->
+  <g fill="none" stroke="#7A1C2B" stroke-opacity=".11" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(14 22) scale(.62)">
+      <path d="M10 46V22C10 17 13.5 14 18 14H29C31 18 33 21 36 22L40 12C41 10 43.5 9 45.5 10.5L47 13L58 26C67 31 78 33 89 36C93 37.5 95 41 95 46Z"/>
+      <path d="M6 46H97C98.5 46 99 47.5 99 49C99 52.5 96.5 55 93 55H10C7.5 55 6 53 6 50.5Z"/>
+      <path d="M37 20L44 18M40 23.5L48 20.5M43 27L52 23.5M22 40C34 31 48 31 62 37"/>
     </g>
-    <g stroke="#B8862E" stroke-opacity=".5">
-      <circle cx="160" cy="40" r="13"/><circle cx="183" cy="62" r="7"/><circle cx="148" cy="66" r="4.5"/>
-      <path d="M155 34a7 7 0 0 1 6-4"/>
-      <circle cx="24" cy="190" r="8"/><circle cx="40" cy="204" r="4"/>
-    </g>
-  </g>
-  <g fill="#C9932B" fill-opacity=".5">
+    <circle cx="160" cy="40" r="13"/><circle cx="183" cy="62" r="7"/><circle cx="148" cy="66" r="4.5"/>
+    <path d="M155 34a7 7 0 0 1 6-4"/>
+    <path d="M60 128c0 0 12 14 12 22a12 12 0 0 1-24 0c0-8 12-22 12-22z"/>
     <path d="M160 140l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5z"/>
+    <g transform="translate(120 172) scale(.5) rotate(-12)">
+      <path d="M10 46V22C10 17 13.5 14 18 14H29C31 18 33 21 36 22L40 12C41 10 43.5 9 45.5 10.5L47 13L58 26C67 31 78 33 89 36C93 37.5 95 41 95 46Z"/>
+      <path d="M6 46H97C98.5 46 99 47.5 99 49C99 52.5 96.5 55 93 55H10C7.5 55 6 53 6 50.5Z"/>
+    </g>
+    <circle cx="24" cy="190" r="8"/><circle cx="40" cy="204" r="4"/>
     <path d="M100 96l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
   </g>
-  <g fill="#7A1C2B" fill-opacity=".2">
+  <g fill="#7A1C2B" fill-opacity=".08">
     <circle cx="108" cy="30" r="2.5"/><circle cx="200" cy="120" r="2.5"/><circle cx="18" cy="110" r="2.5"/><circle cx="96" cy="206" r="2.5"/>
   </g>
 </svg>

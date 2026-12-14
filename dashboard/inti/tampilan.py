@@ -78,7 +78,10 @@ CSS = """
 /* sidebar: marun gelap bergradasi dengan sorotan emas di bawah */
 [data-testid="stSidebar"] > div:first-child { background: radial-gradient(120% 45% at 50% 108%, rgba(217,164,65,.28), transparent 60%),
   linear-gradient(180deg, #3E0B14 0%, #5C1420 55%, #6E1726 100%); }
-[data-testid="stSidebarHeader"] { border-bottom: 1px solid rgba(240,200,115,.3); margin: 0 1rem .6rem; padding-left: 0 !important; padding-right: 0 !important; }
+/* logo: jarak atas dan bawah sama, garis emas pemisah, lalu jarak ke menu pertama */
+[data-testid="stSidebarHeader"] { border-bottom: 1px solid rgba(240,200,115,.3); margin: 0 1rem 1.2rem; padding: 1.4rem 0 1.3rem !important;
+  height: auto !important; align-items: center; }
+[data-testid="stSidebarNav"] { padding-top: 0 !important; }
 [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"], [data-testid="stSidebar"] [data-testid="stVerticalBlock"] > div[class*="st-emotion"][style*="border"] { border-color: rgba(240,200,115,.35) !important; }
 [data-testid="stSidebar"] strong { color: #F0C873; }
 [data-testid="stSidebarNav"] a { border-radius: 10px; margin: 2px 6px; padding: 0.5rem 0.85rem; }
