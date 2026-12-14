@@ -1,9 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48">
-  <rect x="1" y="2" width="44" height="44" rx="12" fill="#FFFFFF"/>
-  <g transform="translate(9 11)" fill="none" stroke="#7A1C2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M2 20h24a2 2 0 0 0 2-2v-1.5c0-2.2-1.6-3.4-4-4l-6-1.6-3.6-5.4A2 2 0 0 0 12.7 4.6L9 6 7 4H3.5A1.5 1.5 0 0 0 2 5.5z"/>
-    <path d="M2 15h26M12 9l2 2M15 7.5l2 2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="60" viewBox="0 0 270 60">
+  <defs>
+    <linearGradient id="emas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0C873"/><stop offset=".5" stop-color="#D9A441"/><stop offset="1" stop-color="#9C6A1C"/>
+    </linearGradient>
+    <radialGradient id="dalam" cx=".4" cy=".35" r=".75">
+      <stop offset="0" stop-color="#9A2E40"/><stop offset="1" stop-color="#3E0B14"/>
+    </radialGradient>
+  </defs>
+  <circle cx="30" cy="30" r="28" fill="url(#emas)"/>
+  <circle cx="30" cy="30" r="25" fill="url(#dalam)"/>
+  <circle cx="30" cy="30" r="21" fill="none" stroke="#E8BE68" stroke-opacity=".5" stroke-width="1" stroke-dasharray="1.5 3.2"/>
+  <circle cx="19" cy="18" r="3.2" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1"/>
+  <circle cx="24" cy="13.5" r="1.8" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1"/>
+  <path d="M41 14l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#F0C873"/>
+  <g transform="translate(11.5 15) scale(.37)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 46V22C10 17 13.5 14 18 14H29C31 18 33 21 36 22L40 12C41 10 43.5 9 45.5 10.5L47 13L58 26C67 31 78 33 89 36C93 37.5 95 41 95 46Z" fill="#FFF6EE"/>
+    <path d="M6 46H97C98.5 46 99 47.5 99 49C99 52.5 96.5 55 93 55H10C7.5 55 6 53 6 50.5Z" fill="url(#emas)"/>
+    <path d="M22 40C34 31 48 31 62 37" fill="none" stroke="#7A1C2B" stroke-width="4"/>
   </g>
-  <text x="56" y="21" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">ShoeClean ML</text>
-  <text x="56" y="39" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#FFFFFF" fill-opacity="0.8">Republik Bersih · Malang</text>
+  <text x="70" y="27" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#FFFFFF">ShoeClean ML</text>
+  <text x="70" y="46" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#F0C873">Republik Bersih · Malang</text>
 </svg>

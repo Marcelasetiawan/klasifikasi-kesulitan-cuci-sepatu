@@ -5,9 +5,12 @@ tersedia secara bawaan di Streamlit (banner, kartu KPI berikon, daftar batang se
 """
 from __future__ import annotations
 
+import base64
 import html
-from urllib.parse import quote
+import re
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import quote
 
 import streamlit as st
 
@@ -71,12 +74,18 @@ CSS = """
 [data-testid="stHeader"] button, [data-testid="stHeader"] a { pointer-events: auto; }
 [data-testid="stElementContainer"]:has(.hdr) { position: sticky; top: 0; z-index: 990; }
 [data-testid="stSidebarHeader"] { padding: 1.2rem 1.1rem 0.6rem; }
-[data-testid="stSidebarHeader"] img { height: 46px; max-width: 230px; }
-[data-testid="stSidebarNav"] a { border-radius: 6px; margin: 2px 6px; padding: 0.45rem 0.8rem; }
-[data-testid="stSidebarNav"] a[aria-current="page"] { background: #FFFFFF; }
+[data-testid="stSidebarHeader"] img { height: 54px; max-width: 250px; }
+/* sidebar: marun gelap bergradasi dengan sorotan emas di bawah */
+[data-testid="stSidebar"] > div:first-child { background: radial-gradient(120% 45% at 50% 108%, rgba(217,164,65,.28), transparent 60%),
+  linear-gradient(180deg, #3E0B14 0%, #5C1420 55%, #6E1726 100%); }
+[data-testid="stSidebarHeader"] { border-bottom: 1px solid rgba(240,200,115,.3); margin: 0 1rem .6rem; padding-left: 0 !important; padding-right: 0 !important; }
+[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"], [data-testid="stSidebar"] [data-testid="stVerticalBlock"] > div[class*="st-emotion"][style*="border"] { border-color: rgba(240,200,115,.35) !important; }
+[data-testid="stSidebar"] strong { color: #F0C873; }
+[data-testid="stSidebarNav"] a { border-radius: 10px; margin: 2px 6px; padding: 0.5rem 0.85rem; }
+[data-testid="stSidebarNav"] a[aria-current="page"] { background: #FFF6EE; }
 [data-testid="stSidebarNav"] a[aria-current="page"] span { color: #7A1C2B !important; font-weight: 700; }
-[data-testid="stSidebarNav"] a:hover:not([aria-current="page"]) { background: rgba(255, 255, 255, .12); }
-[data-testid="stNavSectionHeader"] { color: rgba(255, 255, 255, .75) !important; letter-spacing: .06em; font-size: .72rem; font-weight: 700; text-transform: uppercase; }
+[data-testid="stSidebarNav"] a:hover:not([aria-current="page"]) { background: rgba(255, 255, 255, .10); }
+[data-testid="stNavSectionHeader"] { color: #F0C873 !important; letter-spacing: .1em; font-size: .72rem; font-weight: 700; text-transform: uppercase; }
 
 /* single test hanya menerima 1 foto: tombol "+" (yang sebenarnya mengganti foto) disembunyikan */
 .st-key-st_unggah [data-testid="stBaseButton-borderlessIcon"] { display: none; }
@@ -87,17 +96,34 @@ CSS = """
 
 /* ---------- header halaman: pita marun seperti judul poster ---------- */
 .hdr { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-  background: #7A1C2B; padding: .95rem 0; margin-bottom: .6rem;
-  box-shadow: 0 0 0 100vmax #7A1C2B; clip-path: inset(0 -100vmax 0 -100vmax); }
+  background: #6A1624; padding: .95rem 0; margin-bottom: .6rem; border-bottom: 2px solid #C9932B;
+  box-shadow: 0 0 0 100vmax #6A1624; clip-path: inset(0 -100vmax 0 -100vmax); }
 .hdr > div:first-child { flex: 1 1 0; min-width: 260px; }
 /* ruang kanan untuk tombol Fork / GitHub milik Streamlit Cloud */
 .hdr .chip { margin-right: 120px; }
-/* latar halaman: lengkungan besar pudar (gambar SVG dibuat di LATAR_LENGKUNG, dipasang lewat _css_tint) */
-.hdr h1 { font-size: 1.5rem; font-weight: 700; margin: 0; padding: 0; color: #FFFFFF; line-height: 1.25; }
+.hdr h1 { font-family: Georgia, "Times New Roman", serif; font-size: 1.75rem; font-weight: 700; margin: 0; padding: 0; color: #FFFFFF; line-height: 1.2; }
 .hdr p { margin: .2rem 0 0; color: rgba(255,255,255,.85); font-size: .92rem; }
-.hdr .chip { flex: none; text-align: right; color: #FFFFFF; }
+.hdr .chip { flex: none; text-align: right; color: #FFFFFF; border: 1px solid rgba(240,200,115,.55); border-radius: 40px; padding: .45rem 1.1rem; }
 .hdr .chip b { display: block; font-size: .88rem; }
-.hdr .chip span { font-size: .76rem; opacity: .85; }
+.hdr .chip span { font-size: .78rem; color: #F0C873; }
+
+/* ---------- hero beranda: marun dengan pola terang dan emblem sepatu ---------- */
+.hero { position: relative; overflow: hidden; border-radius: 18px; padding: 2.4rem 2.6rem; color: #FFFFFF;
+  display: grid; grid-template-columns: 1fr auto; gap: 2.2rem; align-items: center;
+  box-shadow: 0 10px 30px rgba(74,15,24,.25); }
+.hero .pill { display: inline-block; border: 1px solid #F0C873; color: #F0C873; border-radius: 30px; padding: .35rem 1rem;
+  letter-spacing: .12em; font-size: .75rem; font-weight: 700; text-transform: uppercase; }
+.hero h2 { font-family: Georgia, "Times New Roman", serif; font-size: 2.55rem; line-height: 1.15; margin: 1rem 0 .8rem; padding: 0; color: #FFFFFF; font-weight: 700; }
+.hero h2 em { font-style: normal; color: #F0C873; }
+.hero p { font-size: 1.02rem; line-height: 1.6; opacity: .92; max-width: 760px; margin: 0; }
+.hero .mini { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
+.hero .mini div { border: 1px solid rgba(240,200,115,.35); background: rgba(255,255,255,.06); border-radius: 12px; padding: .8rem 1.1rem; min-width: 170px; }
+.hero .mini b { display: block; font-size: 1.7rem; color: #F0C873; line-height: 1.2; }
+.hero .mini span { font-size: .85rem; opacity: .9; }
+.hero .emb { text-align: center; }
+.hero .emb img { width: 290px; display: block; filter: drop-shadow(0 8px 18px rgba(0,0,0,.3)); }
+.hero .emb div { color: #F0C873; letter-spacing: .06em; margin-top: .6rem; font-size: .95rem; }
+@media (max-width: 1100px) { .hero { grid-template-columns: 1fr; } .hero .emb { display: none; } }
 
 /* ---------- banner: kotak putih dengan garis kiri marun ---------- */
 .banner { background-color: #F3E3E5; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='240' viewBox='0 0 420 240'%3E%3Ccircle cx='430' cy='-20' r='120' fill='%237A1C2B' fill-opacity='0.07'/%3E%3Ccircle cx='430' cy='-20' r='175' fill='none' stroke='%237A1C2B' stroke-opacity='0.14' stroke-width='2'/%3E%3Ccircle cx='430' cy='-20' r='230' fill='none' stroke='%237A1C2B' stroke-opacity='0.09' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right top;
@@ -152,23 +178,29 @@ CSS = """
 """
 
 
-# motif latar: bidang lengkung besar warna pink-marun pudar di atas dan bawah saja, ditambah garis lengkung tipis
-# (mirip lengkungan di poster pink). Proporsinya dijaga (tidak melar) dan tidak ikut bergeser saat di-scroll.
-LATAR_LENGKUNG = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'>
-<path d='M0 0H1440V230C1210 310 1000 150 740 215C480 280 270 170 0 250Z' fill='#E9CFD3' fill-opacity='.5'/>
-<path d='M0 0H1440V150C1170 230 950 80 700 140C440 205 230 105 0 165Z' fill='#DDB3BA' fill-opacity='.3'/>
-<path d='M0 290C300 205 520 340 800 265C1060 195 1250 310 1440 250' fill='none' stroke='#7A1C2B' stroke-opacity='.12' stroke-width='2'/>
-<path d='M1440 900V680C1270 620 1110 760 940 815C800 860 690 890 610 900Z' fill='#E9CFD3' fill-opacity='.55'/>
-<path d='M0 900V720C150 670 280 790 420 900Z' fill='#E9CFD3' fill-opacity='.5'/>
-<path d='M460 900C680 780 900 870 1100 740C1240 650 1350 690 1440 630' fill='none' stroke='#7A1C2B' stroke-opacity='.1' stroke-width='2'/>
-</svg>"""
+# gambar tema laundry sepatu (folder aset): pola latar (sepatu, gelembung sabun, tetes air, kilau) dan emblem sepatu
+ASET = Path(__file__).resolve().parent.parent / "aset"
 
 
-def _css_tint() -> str:    # st.metric dan expander (galeri gambar) dibuat seragam: putih, garis tipis, garis atas marun
-    latar = quote(" ".join(LATAR_LENGKUNG.split()), safe=":/='.,- ")
+def _uri_svg(nama: str) -> str:
+    teks = (ASET / nama).read_text(encoding="utf-8")
+    teks = re.sub(r"<!--.*?-->", "", teks, flags=re.S)
+    return "data:image/svg+xml," + quote(" ".join(teks.split()), safe="")
+
+
+def _base64_svg(nama: str) -> str:
+    return "data:image/svg+xml;base64," + base64.b64encode((ASET / nama).read_bytes()).decode()
+
+
+POLA, POLA_TERANG = _uri_svg("latar_pola.svg"), _uri_svg("latar_pola_terang.svg")
+
+
+def _css_tint() -> str:    # latar halaman bermotif, st.metric dan expander dibuat seragam dengan kotak lain
     return ("<style>"
-            f'[data-testid="stMain"] {{ background-color: #F5EFEE; background-image: url("data:image/svg+xml,{latar}"); '
-            'background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; }'
+            f'[data-testid="stMain"] {{ background-color: #F4E7E3; background-image: radial-gradient(circle at 100% 0, rgba(122,28,43,.10), transparent 40%), url("{POLA}"); '
+            'background-repeat: no-repeat, repeat; background-attachment: fixed, local; }'
+            f'.hero {{ background: url("{POLA_TERANG}"), radial-gradient(60% 90% at 85% 50%, rgba(217,164,65,.2), transparent 60%), '
+            'linear-gradient(120deg, #4A0F18, #7A1C2B 70%, #5C1420); }'
             '[data-testid="stMain"] [data-testid="stMetric"] { background: #F6E5E7; border: 1px solid #E5CBCF !important; '
             'border-radius: 14px; }'
             '[data-testid="stMain"] [data-testid="stMetricValue"], [data-testid="stMain"] [data-testid="stMetricValue"] * '
@@ -197,6 +229,16 @@ def header(judul: str, sub: str) -> None:
   <div><h1>{html.escape(judul)}</h1><p>{html.escape(sub)}</p></div>
   <div class="chip"><b>Republik Bersih, Malang</b><span>{tanggal_id()}</span></div>
 </div>""")
+
+
+def hero(label: str, judul: str, sub: str, mini: list[tuple[str, str]], keterangan: str = "Bersih · Rapi · Seperti baru") -> None:
+    """Banner besar beranda. Bagian judul di antara [[ ]] diberi warna emas."""
+    judul_html = re.sub(r"\[\[(.+?)\]\]", r"<em>\1</em>", html.escape(judul))
+    kotak = "".join(f"<div><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>" for a, b in mini)
+    st.html(f"""
+<div class="hero"><div><span class="pill">{html.escape(label)}</span><h2>{judul_html}</h2><p>{html.escape(sub)}</p>
+<div class="mini">{kotak}</div></div>
+<div class="emb"><img src="{_base64_svg('emblem_sepatu.svg')}" alt="Emblem sepatu bersih"><div>{html.escape(keterangan)}</div></div></div>""")
 
 
 def banner(judul: str, sub: str, tag: list[str] | None = None) -> None:

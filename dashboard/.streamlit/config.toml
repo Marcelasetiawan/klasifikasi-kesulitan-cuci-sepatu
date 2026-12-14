@@ -24,10 +24,10 @@ violetColor = "#C0687A"
 dataframeHeaderBackgroundColor = "#F2E6E8"
 
 [theme.sidebar]
-backgroundColor = "#7A1C2B"
+backgroundColor = "#4A0F18"
 secondaryBackgroundColor = "#8C2A3A"
 textColor = "#FFFFFF"
-borderColor = "#94394A"
+borderColor = "#8C5A3A"
 primaryColor = "#FFFFFF"
 codeBackgroundColor = "#8C2A3A"
 

@@ -15,12 +15,14 @@ WARNA_TEKS = {"I. Fitur + SVM": "blue", "II. Deep learning": "red", "III. Transf
 
 T.header("Dashboard", "Gambaran umum dataset, model, dan performa klasifikasi tingkat kesulitan pembersihan sepatu")
 
-T.banner(
-    "Klasifikasi Tingkat Kesulitan Pembersihan Sepatu (Easy, Medium, Hard) Berbasis Citra",
-    "Sistem ini memperkirakan level kesulitan pembersihan dari foto sepatu untuk membantu petugas Republik Bersih "
-    "menentukan paket layanan secara cepat dan konsisten. Tersedia 10 model dari empat pendekatan, masing-masing "
-    "dilatih dengan data Original dan Augmented.",
-    ["Klasik: fitur + SVM", "CNN + hyper-parameter configuration", "Transfer learning", "LoRA DINOv2"],
+T.hero(
+    "Klasifikasi citra · Laundry sepatu",
+    "Menilai [[tingkat kesulitan]] cuci sepatu cukup dari [[satu foto]]",
+    "Sistem memperkirakan level Easy, Medium, atau Hard dari foto sepatu untuk membantu petugas Republik Bersih "
+    "memilih paket layanan dengan cepat dan konsisten. Tersedia 10 model dari empat pendekatan: fitur + SVM, CNN, "
+    "transfer learning, dan LoRA DINOv2.",
+    [(T.angka_id(ds["total"]), "foto sepatu berlabel"), (str(len(L.MODEL)), "model × 2 skenario"),
+     (T.persen_id(tb["Akurasi"]), "akurasi uji terbaik")],
 )
 st.space("small")
 
