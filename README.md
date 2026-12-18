@@ -15,7 +15,7 @@ Republik Bersih menentukan harga cuci sepatu dari tiga level kesulitan: Easy, Me
 - [Dataset](#dataset)
 - [Metode](#metode)
 - [Dashboard](#dashboard)
-- [Cara memakai dashboard](#cara-memakai-dashboard)
+- [Isi dashboard per menu](#isi-dashboard-per-menu)
 - [Menjalankan di komputer sendiri](#menjalankan-di-komputer-sendiri)
 - [Isi repositori](#isi-repositori)
 - [Referensi](#referensi)
@@ -113,56 +113,94 @@ Dashboard dibuat dengan Streamlit dan menjalankan semua 20 model hasil pelatihan
 
 Coba langsung di **https://ml-klasifikasi-kesulitan-cuci-sepatu.streamlit.app/**. Kalau aplikasi sedang tidur karena lama tidak dibuka, klik tombol untuk membangunkannya dan tunggu sebentar.
 
-| Halaman | Isi |
-|---|---|
-| Dashboard | Ringkasan dataset, model, akurasi tertinggi, dan alur kerja sistem |
-| Single test | Uji satu foto dan lihat kelas, keyakinan, probabilitas, serta peta perhatian model |
-| Batch test | Uji banyak foto sekaligus dengan beberapa model, lalu unduh hasilnya sebagai CSV |
-| Model yang dipakai | Penjelasan setiap model, input yang dipakai, dan hasil Original vs Augmented |
-| Performa model | Grafik dan tabel metrik semua model, confusion matrix, dan kinerja per kelas |
-| Original vs augmented | Pengaruh augmentasi terhadap setiap model |
-| Dataset & proses | Pembagian data, tuning CNN, dan galeri visualisasi setiap tahap pengolahan |
-
-![Halaman Dashboard](docs/dashboard_beranda.png)
+Dashboard punya tujuh menu di sidebar, dikelompokkan menjadi Utama, Pengujian, Model, dan Data. Isi setiap menu dijelaskan di bagian berikut.
 
 ---
 
-## Cara memakai dashboard
+## Isi dashboard per menu
 
-### Single test
+### 1. Dashboard
 
-![Single test](docs/dashboard_single_test.png)
+Halaman pertama saat aplikasi dibuka. Bagian atas berisi judul penelitian, ringkasan angka (900 foto berlabel, 10 model × 2 skenario, akurasi uji terbaik 80,7%), dan emblem laundry sepatu. Di bawahnya ada kartu jumlah foto per kelas, jumlah data latih Augmented, dan jumlah model yang dilatih.
 
-1. Buka menu **Single test**.
-2. Pilih sumber foto:
+![Menu Dashboard](docs/menu_1_dashboard.png)
+
+Kalau digulir ke bawah, terlihat model terbaik (EfficientNet-B0 Augmented), grafik pembagian data 70/15/15, 10 hasil akurasi uji tertinggi dari 20 eksperimen, dan lima langkah cara kerja sistem.
+
+![Menu Dashboard, bagian bawah](docs/menu_1_dashboard_2.png)
+
+### 2. Single test
+
+Menguji satu foto sepatu.
+
+1. Pilih sumber foto:
    - **Unggah:** pilih satu foto sepatu (JPG, PNG, HEIC, atau WEBP).
    - **Kamera:** ambil foto langsung dari kamera.
    - **Contoh dataset:** pilih foto dari dataset. Gunakan subset **Uji (135)** agar hasilnya jujur, karena foto latih dan validasi sudah pernah dilihat model.
-3. Di bagian **Pilih model**, tentukan pendekatan, model, dan skenario data latih (Original atau Augmented). Bawaannya adalah model terbaik, EfficientNet-B0 Augmented.
-4. Atur **ambang keyakinan** bila perlu (bawaan 70%).
-5. Hasil muncul di sebelah kanan:
-   - Tingkat kesulitan dan rekomendasi paket.
-   - Keyakinan model serta akurasi uji dan F1 validasi model yang dipakai.
-   - Kalau keyakinan di bawah ambang, prediksi ditandai **perlu cek petugas**.
-   - Aktifkan **Tampilkan peta perhatian** untuk melihat bagian foto yang diperhatikan model (Grad-CAM atau attention).
-6. Tombol **Jalankan semua model** di bagian bawah membandingkan prediksi semua model pada foto yang sama.
+2. Di bagian **Pilih model**, tentukan pendekatan, model, dan skenario data latih (Original atau Augmented). Bawaannya adalah model terbaik, EfficientNet-B0 Augmented.
+3. Atur **ambang keyakinan** bila perlu (bawaan 70%).
 
-### Batch test
+Hasilnya muncul di sebelah kanan: tingkat kesulitan dan rekomendasi paket, keyakinan model, akurasi uji dan F1 validasi model yang dipakai, serta grafik probabilitas tiap kelas. Kalau keyakinan di bawah ambang, prediksi ditandai **perlu cek petugas**.
 
-![Batch test](docs/dashboard_batch_test.png)
+![Menu Single test](docs/menu_2_single_test.png)
 
-1. Buka menu **Batch test**.
-2. Pilih kumpulan foto:
+Aktifkan **Tampilkan peta perhatian** untuk melihat bagian foto yang diperhatikan model (Grad-CAM untuk CNN, attention untuk LoRA). Warna merah berarti bagian yang paling berpengaruh pada keputusan model. Tombol **Jalankan semua model** di bagian bawah membandingkan prediksi semua model pada foto yang sama.
+
+![Menu Single test, peta perhatian](docs/menu_2_single_test_2.png)
+
+### 3. Batch test
+
+Menguji banyak foto sekaligus.
+
+1. Pilih kumpulan foto:
    - **Unggah banyak foto:** pilih beberapa foto sekaligus. Kalau nama file diawali `Easy_`, `Medium_`, atau `Hard_`, label aktualnya dibaca dari nama file sehingga akurasi bisa dihitung.
    - **Dari dataset:** pilih subset (misalnya **Uji (135)**) dan kelas yang ingin diuji.
-3. Pilih hingga empat model dan skenario data latih (Original, Augmented, atau keduanya).
-4. Klik **Jalankan batch test**.
-5. Hasil yang ditampilkan:
-   - Ringkasan per model, termasuk perbandingan dengan akurasi di Colab.
-   - Confusion matrix dan akurasi per kelas.
-   - Contoh foto yang salah ditebak.
-   - Tabel per foto yang bisa difilter (Semua, Salah, Cek petugas).
-   - Tombol **Unduh semua hasil (CSV)**.
+2. Pilih hingga empat model dan skenario data latih (Original, Augmented, atau keduanya).
+3. Klik **Jalankan batch test**.
+
+Ringkasan per model menampilkan jumlah prediksi tiap kelas, jumlah foto yang perlu dicek petugas, dan akurasi batch yang dibandingkan dengan akurasi di Colab. Pada contoh di bawah, EfficientNet-B0 Augmented mendapat 80,74% pada 135 foto uji, sama persis dengan hasil di Colab. Hasil lengkap bisa diunduh lewat tombol **Unduh semua hasil (CSV)**.
+
+![Menu Batch test](docs/menu_3_batch_test.png)
+
+Di bawahnya ada kartu ringkasan, confusion matrix, akurasi per kelas, contoh foto yang salah ditebak, dan tabel per foto yang bisa difilter (Semua, Salah, Cek petugas).
+
+![Menu Batch test, detail hasil](docs/menu_3_batch_test_2.png)
+
+### 4. Model yang dipakai
+
+Menjelaskan sepuluh model dari empat pendekatan: I. Fitur + SVM (5 model), II. CNN dari nol (1 model), III. Transfer learning (3 model), dan IV. LoRA (1 model), serta perbedaan skenario Original dan Augmented.
+
+![Menu Model yang dipakai](docs/menu_4_model_dipakai.png)
+
+Setiap model punya kartu berisi cara kerjanya, input yang dipakai, serta akurasi uji, F1 uji, dan F1 validasi untuk kedua skenario.
+
+![Menu Model yang dipakai, kartu model](docs/menu_4_model_dipakai_2.png)
+
+### 5. Performa model
+
+Bagian atas menampilkan angka model terbaik: akurasi uji 80,7%, F1-macro uji 0,803, F1 validasi 0,852, dan salah dua level (Easy ↔ Hard) 4,4%. Grafik akurasi semua model bisa difilter dengan pilihan **Kelompok**, **Eksperimen**, dan **Metrik**.
+
+![Menu Performa model](docs/menu_5_performa.png)
+
+Tabel peringkat mengurutkan 20 eksperimen berdasarkan F1 validasi. Di bagian **Detail model**, pilih satu model untuk melihat confusion matrix dan kinerjanya per kelas.
+
+![Menu Performa model, tabel peringkat](docs/menu_5_performa_2.png)
+
+### 6. Original vs augmented
+
+Membandingkan hasil setiap model saat dilatih dengan 630 foto asli (Original) dan 1.260 foto (asli + salinan augmentasi). Grafik menunjukkan perubahan akurasi uji: hijau berarti naik, merah berarti turun. Ringkasannya, augmentasi menaikkan akurasi 5 model, menurunkan 4 model, dan 1 model tetap.
+
+![Menu Original vs augmented](docs/menu_6_original_vs_augmented.png)
+
+### 7. Dataset & proses
+
+Berisi ringkasan dataset (900 foto, 300 per kelas, format asli, tanpa duplikat), grafik pembagian data, dan tabel hyper-parameter lima konfigurasi CNN.
+
+![Menu Dataset & proses](docs/menu_7_dataset.png)
+
+Bagian **Galeri visualisasi** menampilkan gambar dari setiap tahap pengolahan di notebook: akuisisi, preprocessing, fitur, pelatihan, evaluasi, dan interpretasi. Contohnya visualisasi Fitur 1–5 pada contoh foto tiap kelas dan hasil filter Sobel, Canny, serta Laplacian.
+
+![Menu Dataset & proses, galeri visualisasi](docs/menu_7_dataset_2.png)
 
 ### Contoh data
 
@@ -170,12 +208,6 @@ Folder [`contoh_data/`](contoh_data) berisi foto untuk mencoba dashboard tanpa h
 
 - `contoh_data/single_test/`: 9 foto (3 per kelas) untuk single test.
 - `contoh_data/batch_test/`: 30 foto (10 per kelas) untuk batch test. Nama file sudah diawali label kelas, jadi akurasinya langsung terhitung.
-
-### Performa model
-
-![Performa model](docs/dashboard_performa.png)
-
-Halaman **Performa model** menampilkan metrik semua model. Gunakan pilihan **Kelompok**, **Eksperimen**, dan **Metrik** untuk memfilter grafik, lalu pilih satu model di bagian **Detail model** untuk melihat confusion matrix dan kinerjanya per kelas.
 
 ---
 
