@@ -211,10 +211,10 @@ CSS = """
 
 /* ---------- kartu paket ---------- */
 .pkt { background: #FFFFFF; border: 2.5px solid var(--gl); border-radius: 22px; box-shadow: 5px 5px 0 var(--gl); overflow: hidden; height: 100%; font-family: 'Nunito', sans-serif; }
-.pkt .atas { padding: 1rem 1.2rem .9rem; border-bottom: 2.5px solid var(--gl); position: relative; }
+.pkt .atas { padding: .9rem 1.1rem .85rem; border-bottom: 2.5px solid var(--gl); display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; }
 .pkt .atas small { font-weight: 800; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gl); opacity: .75; }
 .pkt .atas b { display: block; font-family: 'Fredoka', sans-serif; font-size: 1.7rem; color: var(--gl); line-height: 1.1; }
-.pkt .label-harga { position: absolute; right: 14px; top: 14px; background: #FFFFFF; border: 2.5px solid var(--gl); border-radius: 12px;
+.pkt .label-harga { flex: none; white-space: nowrap; background: #FFFFFF; border: 2.5px solid var(--gl); border-radius: 12px;
   padding: .3rem .7rem; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--mr); transform: rotate(4deg); box-shadow: 2px 2px 0 var(--gl); }
 .pkt .isi { padding: 1rem 1.2rem 1.2rem; font-size: .95rem; color: #3B2C29; line-height: 1.55; }
 .pkt .isi p { margin: 0 0 .6rem; }
@@ -266,51 +266,51 @@ CSS = """
 .catat { font-family: 'Nunito', sans-serif; font-size: .98rem; color: #3B2C29; line-height: 1.6; }
 
 /* ================= ukuran tulisan diperbesar (lebih mudah dibaca) ================= */
-html { font-size: 17px; }
-[data-testid="stMain"] [data-testid="stMarkdownContainer"] p, [data-testid="stMain"] [data-testid="stMarkdownContainer"] li { font-size: 1.1rem; line-height: 1.6; }
-[data-testid="stMain"] [data-testid="stCaptionContainer"], [data-testid="stMain"] [data-testid="stCaptionContainer"] p { font-size: 1rem !important; }
-[data-testid="stMain"] label p, [data-testid="stMain"] [data-testid="stWidgetLabel"] p { font-size: 1.05rem !important; font-weight: 700; }
-[data-testid="stMain"] button p, [data-testid="stMain"] [data-testid="stPageLink"] a span { font-size: 1.05rem !important; }
-[data-testid="stMain"] [data-testid="stExpander"] summary p { font-size: 1.12rem !important; }
-[data-testid="stMain"] h3 { font-size: 2rem !important; }
-[data-testid="stMain"] h4 { font-size: 1.55rem !important; }
-.jdl h1 { font-size: 2.8rem !important; }
-.jdl p { font-size: 1.2rem; }
-.jdl .ikon { width: 74px; height: 74px; font-size: 2.4rem; }
-.sambut h2 { font-size: 3.1rem !important; }
-.sambut p { font-size: 1.25rem; }
-.sambut .tag { font-size: 1.05rem; }
-.harga-mini span { font-size: 1.05rem; padding: .5rem .95rem; }
-.gelembung { font-size: 1.15rem; max-width: 340px; }
-.lkh b { font-size: 1.35rem; }
-.lkh span { font-size: 1.05rem; }
-.lkh .e { font-size: 2.4rem; }
-.pkt .atas b { font-size: 2rem; }
-.pkt .atas small { font-size: .88rem; }
-.pkt .label-harga { font-size: 1.3rem; }
-.pkt .isi { font-size: 1.08rem; }
-.hasil-k .lv { font-size: 3.5rem; }
-.hasil-k .lv small { font-size: 1.3rem; }
+html { font-size: 16px; }
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p, [data-testid="stMain"] [data-testid="stMarkdownContainer"] li { font-size: 1.05rem; line-height: 1.6; }
+[data-testid="stMain"] [data-testid="stCaptionContainer"], [data-testid="stMain"] [data-testid="stCaptionContainer"] p { font-size: .95rem !important; }
+[data-testid="stMain"] label p, [data-testid="stMain"] [data-testid="stWidgetLabel"] p { font-size: 1rem !important; font-weight: 700; }
+[data-testid="stMain"] button p, [data-testid="stMain"] [data-testid="stPageLink"] a span { font-size: 1rem !important; }
+[data-testid="stMain"] [data-testid="stExpander"] summary p { font-size: 1.05rem !important; }
+[data-testid="stMain"] h3 { font-size: 1.75rem !important; }
+[data-testid="stMain"] h4 { font-size: 1.35rem !important; }
+.jdl h1 { font-size: 2.5rem !important; }
+.jdl p { font-size: 1.1rem; }
+.jdl .ikon { width: 68px; height: 68px; font-size: 2.1rem; }
+.sambut h2 { font-size: 2.8rem !important; }
+.sambut p { font-size: 1.12rem; }
+.sambut .tag { font-size: .98rem; }
+.harga-mini span { font-size: .98rem; padding: .45rem .85rem; }
+.gelembung { font-size: 1.05rem; max-width: 320px; }
+.lkh b { font-size: 1.22rem; }
+.lkh span { font-size: .98rem; }
+.lkh .e { font-size: 2.1rem; }
+.pkt .atas b { font-size: 1.6rem; }
+.pkt .atas small { font-size: .8rem; }
+.pkt .label-harga { font-size: 1.05rem; }
+.pkt .isi { font-size: 1rem; }
+.hasil-k .lv { font-size: 3.1rem; }
+.hasil-k .lv small { font-size: 1.15rem; }
 .hasil-k .tt { font-size: .9rem; }
-.hasil-k .stiker { font-size: 1.45rem; }
-.yakin b { font-size: 1.2rem; }
-.yakin small { font-size: 1.02rem; }
-.yakin .titik i { width: 20px; height: 20px; }
-.tips li { font-size: 1.1rem; margin-bottom: .75rem; }
-.chip-grid b { font-size: 2.5rem; }
-.chip-grid span { font-size: 1.05rem; }
-.lbl-lv { font-size: 1.05rem; }
-.struk .br { font-size: 1.02rem; }
-.struk .kop b { font-size: 1.3rem; }
-.struk .tot { font-size: 1.15rem; }
+.hasil-k .stiker { font-size: 1.25rem; }
+.yakin b { font-size: 1.1rem; }
+.yakin small { font-size: .95rem; }
+.yakin .titik i { width: 18px; height: 18px; }
+.tips li { font-size: 1.02rem; margin-bottom: .65rem; }
+.chip-grid b { font-size: 2.2rem; }
+.chip-grid span { font-size: .98rem; }
+.lbl-lv { font-size: .98rem; }
+.struk .br { font-size: .96rem; }
+.struk .kop b { font-size: 1.2rem; }
+.struk .tot { font-size: 1.08rem; }
 .struk .kaki { font-size: .88rem; }
-.catat { font-size: 1.1rem; }
+.catat { font-size: 1.03rem; }
 .catat small { font-size: .98rem; }
 
 /* ================= menu sidebar: sudah berwarna sebelum dipilih, berubah saat dipilih ================= */
 [data-testid="stSidebarNav"] a { background: #8F2A3C; border: 2px solid rgba(242,181,68,.55); border-radius: 30px;
   margin: 6px 10px; padding: .6rem 1.05rem; box-shadow: 3px 3px 0 #3B0C15; transition: background .12s, transform .08s; }
-[data-testid="stSidebarNav"] a span { font-size: 1.08rem !important; font-weight: 800; color: #FFF7EE !important; }
+[data-testid="stSidebarNav"] a span { font-size: 1.02rem !important; font-weight: 800; color: #FFF7EE !important; }
 [data-testid="stSidebarNav"] a [data-testid="stIconMaterial"] { color: #F2B544 !important; }
 [data-testid="stSidebarNav"] a:hover:not([aria-current="page"]) { background: #A8384B; transform: translate(-1px, -1px); }
 [data-testid="stSidebarNav"] a[aria-current="page"] { background: #FFF7EE; border-color: #F2B544; box-shadow: 3px 3px 0 #F2B544; }
@@ -352,8 +352,8 @@ def langkah(daftar: list[tuple[str, str, str]]) -> None:
 
 def kartu_paket(kelas: str) -> None:
     p = PAKET[kelas]
-    st.html(f'<div class="pkt"><div class="atas" style="background:{p["muda"]}"><small>{html.escape(p["judul"])}</small>'
-            f'<b>Paket {kelas}</b><div class="label-harga">{harga(kelas)}</div></div>'
+    st.html(f'<div class="pkt"><div class="atas" style="background:{p["muda"]}"><div><small>{html.escape(p["judul"])}</small>'
+            f'<b>Paket {kelas}</b></div><div class="label-harga">{harga(kelas)}</div></div>'
             f'<div class="isi"><p><b>Ciri sepatu:</b> {html.escape(p["ciri"])}</p><p><b>Yang dikerjakan:</b> {html.escape(p["layanan"])}</p></div></div>')
 
 
