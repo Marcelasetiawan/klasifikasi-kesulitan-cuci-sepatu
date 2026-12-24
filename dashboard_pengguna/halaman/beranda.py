@@ -2,43 +2,27 @@ import streamlit as st
 
 from bantu import ui as U
 from inti import layanan as L
-from inti import tampilan as T
 from inti.model import KELAS
 
-info, eksp = U.model_dipakai()
-r = L.tabel_hasil().query("kunci == @info.kunci and Eksperimen == @eksp").iloc[0]
-per10 = round(r["Akurasi"] * 10)
-
-T.header("Selamat datang", "Cek seberapa kotor sepatumu dari foto, lalu ketahui paket cuci yang cocok sebelum datang ke outlet")
-
-T.hero(
-    "Republik Bersih · Malang",
-    "Sepatumu kotor [[seberapa parah]]? Cek dulu dari foto",
-    "Cukup foto sepatumu. Sistem akan memperkirakan level cucinya (Easy, Medium, atau Hard) dan menyarankan paket yang "
-    "cocok, jadi kamu sudah tahu gambaran layanan sebelum menyerahkan sepatu ke petugas.",
-    [("1 foto", "cukup untuk satu pasang"), ("3 level", "Easy · Medium · Hard"), (f"{per10} dari 10", "sepatu ditebak tepat saat diuji")],
-    keterangan="Foto · Cek · Cuci",
-)
+U.sambutan()
 
 st.space("small")
 with st.container(horizontal=True, gap="small"):
-    st.page_link("halaman/cek_sepatu.py", label="Cek sepatu sekarang", icon=":material/photo_camera:", width="content")
-    st.page_link("halaman/cek_banyak.py", label="Cek beberapa sepatu sekaligus", icon=":material/photo_library:", width="content")
-    st.page_link("halaman/panduan.py", label="Tips foto yang baik", icon=":material/lightbulb:", width="content")
+    st.page_link("halaman/cek_sepatu.py", label="Cek sepatuku sekarang", icon=":material/photo_camera:", width="content")
+    st.page_link("halaman/cek_banyak.py", label="Punya banyak sepatu?", icon=":material/photo_library:", width="content")
+    st.page_link("halaman/panduan.py", label="Tips foto yang bagus", icon=":material/lightbulb:", width="content")
 
-st.space("small")
-with st.container(border=True, key="kartu_langkah"):
-    st.markdown("**Caranya gampang**")
-    T.langkah([
-        ("Foto sepatu", "Ambil foto dari atas atau samping dengan cahaya yang cukup, atau unggah foto dari galeri."),
-        ("Lihat hasilnya", "Sistem menampilkan level cuci, seberapa yakin hasilnya, dan bagian sepatu yang paling terlihat kotor."),
-        ("Simpan ke daftar", "Tambahkan sepatu ke daftar cucian. Bisa lebih dari satu pasang."),
-        ("Bawa ke outlet", "Tunjukkan ringkasan daftar cucian ke petugas. Petugas tetap memeriksa sepatu sebelum dicuci."),
-    ])
+st.space("medium")
+st.markdown("### Caranya gampang banget")
+U.langkah([
+    ("📸", "Foto sepatumu", "Foto dari atas atau samping di tempat terang. Bisa juga unggah dari galeri."),
+    ("👀", "Si Kiki menebak", "Kamu dapat level cuci, paket, harga, dan bagian sepatu yang paling kotor."),
+    ("🧺", "Masukkan ke daftar", "Punya beberapa pasang? Tambahkan semuanya ke daftar cucian."),
+    ("🏪", "Bawa ke outlet", "Tunjukkan nota ke kakak petugas. Petugas tetap mengecek sepatu sebelum dicuci."),
+])
 
-st.space("small")
-st.markdown("#### Level cuci di Republik Bersih")
-st.caption("Contoh foto sepatu untuk setiap level.")
+st.space("medium")
+st.markdown("### Kenalan sama 3 level cuci")
 kolom = st.columns(3, gap="medium")
 for c, k in zip(kolom, KELAS):
     with c:
@@ -48,10 +32,7 @@ for c, k in zip(kolom, KELAS):
                 st.image(L.siapkan_citra(foto)[0], width="stretch")
             U.kartu_paket(k)
 
-st.space("small")
-with st.container(border=True, key="kartu_catatan"):
-    st.markdown(":material/info: **Perlu diingat**")
-    st.markdown(
-        "Hasil dari foto adalah **perkiraan awal**. Level dan harga akhir tetap ditentukan petugas setelah melihat sepatu secara "
-        "langsung. Foto yang kamu unggah hanya dipakai untuk pengecekan dan tidak disimpan."
-    )
+st.space("medium")
+with st.container(border=True, key="kartu_kuning_catatan"):
+    st.html('<div class="catat">💡 <b>Ingat, ya:</b> hasil dari foto itu <b>perkiraan awal</b>. Level dan harga akhir tetap '
+            "dipastikan kakak petugas setelah melihat sepatumu langsung. Fotomu cuma dipakai untuk pengecekan dan tidak disimpan.</div>")

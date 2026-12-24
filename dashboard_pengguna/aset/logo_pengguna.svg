@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="64" viewBox="0 0 270 64">
+  <!-- lingkaran kuning dengan maskot Si Kiki -->
+  <circle cx="32" cy="32" r="29" fill="#F2B544" stroke="#3B1A1F" stroke-width="3"/>
+  <g transform="translate(7 14) scale(.25)">
+    <path d="M22 112C16 76 30 42 62 36l28-3c8 15 22 24 40 28 30 7 52 20 54 51z" fill="#7A1C2B" stroke="#3B1A1F" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M138 63c26 6 44 18 46 49h-44c0-24-2-38-2-49z" fill="#F7EFE6" stroke="#3B1A1F" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="12" y="110" width="178" height="22" rx="11" fill="#FFFFFF" stroke="#3B1A1F" stroke-width="8"/>
+    <path d="M70 75q8-10 16 0M98 77q8-10 16 0" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M82 86q11 14 22 1z" fill="#FFFFFF"/>
+  </g>
+  <text x="72" y="31" font-family="Fredoka, 'Arial Rounded MT Bold', 'Trebuchet MS', Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">Cek Sepatu</text>
+  <text x="73" y="50" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F2B544">bareng Si Kiki · Republik Bersih</text>
+</svg>

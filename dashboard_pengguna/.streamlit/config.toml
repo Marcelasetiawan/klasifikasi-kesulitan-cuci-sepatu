@@ -2,16 +2,16 @@
 [theme]
 base = "light"
 primaryColor = "#7A1C2B"
-backgroundColor = "#FDF8F8"   # latar halaman diatur di tampilan.py; nilai ini dipakai tombol, tabel, dan widget
-secondaryBackgroundColor = "#FDF8F8"
+backgroundColor = "#FFF7EE"
+secondaryBackgroundColor = "#FFF3E6"
 textColor = "#1F1F1F"
 borderColor = "#D9D2D0"
 showWidgetBorder = true
 showSidebarBorder = false
-baseRadius = "6px"
-buttonRadius = "6px"
+baseRadius = "14px"
+buttonRadius = "30px"
 # Arial seperti poster; Arimo (bentuk huruf sama dengan Arial) dipakai bila Arial tidak ada di perangkat
-font = "Arial, Helvetica, 'Arimo':https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&display=swap"
+font = "'Nunito':https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap, Arial, sans-serif"
 baseFontSize = 15
 headingFontWeights = [700, 700, 700, 600, 600, 600]
 linkUnderline = false

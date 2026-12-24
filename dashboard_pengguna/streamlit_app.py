@@ -1,6 +1,6 @@
 """Dashboard pengguna: cek tingkat kesulitan cuci sepatu dari sudut pandang pelanggan Republik Bersih.
 
-Model, preprocessing, dan tema diambil dari folder ../dashboard (tidak diubah).
+Model dan preprocessing diambil dari folder ../dashboard (tidak diubah); tampilan dibuat sendiri di bantu/ui.py.
 Jalankan dari folder repo:
     streamlit run dashboard_pengguna/streamlit_app.py
 """
@@ -11,13 +11,12 @@ import streamlit as st
 
 DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(DIR))                       # bantu/
-sys.path.insert(0, str(DIR.parent / "dashboard"))  # inti/ (model, layanan, tampilan) milik dashboard utama
+sys.path.insert(0, str(DIR.parent / "dashboard"))  # inti/ (model & layanan) milik dashboard utama
 
 from bantu import ui as U                          # noqa: E402
-from inti import tampilan as T                     # noqa: E402
 
-st.set_page_config(page_title="ShoeClean · Cek Sepatu Republik Bersih", page_icon=":material/steps:", layout="wide")
-st.logo(str(T.ASET / "logo.svg"), size="large", icon_image=str(T.ASET / "logo_ikon.svg"))
+st.set_page_config(page_title="Cek Sepatu · Republik Bersih", page_icon="👟", layout="wide")
+st.logo(str(DIR / "aset" / "logo_pengguna.svg"), size="large", icon_image=str(DIR / "aset" / "logo_pengguna_ikon.svg"))
 U.pasang_css()
 
 halaman = st.navigation(
@@ -31,7 +30,7 @@ halaman = st.navigation(
             st.Page("halaman/pesanan.py", title="Daftar cucian saya", icon=":material/shopping_bag:"),
         ],
         "Info": [
-            st.Page("halaman/paket.py", title="Paket layanan", icon=":material/local_laundry_service:"),
+            st.Page("halaman/paket.py", title="Paket & harga", icon=":material/sell:"),
             st.Page("halaman/panduan.py", title="Panduan & tanya jawab", icon=":material/help:"),
         ],
     },
@@ -42,7 +41,10 @@ kotak_sidebar = st.sidebar.empty()   # diisi setelah halaman jalan, agar jumlah 
 
 halaman.run()
 
-jumlah = len(U.daftar())
+isi = U.daftar()
 with kotak_sidebar.container(border=True):
-    st.caption("Daftar cucian saya")
-    st.markdown(f"**{jumlah} sepatu**  \n" + ("belum ada sepatu dicek" if jumlah == 0 else "siap dibawa ke outlet"))
+    st.caption("🧺 Daftar cucian saya")
+    if isi:
+        st.markdown(f"**{len(isi)} pasang** · {U.rupiah(U.total_harga(isi))}  \nsiap dibawa ke outlet")
+    else:
+        st.markdown("**Masih kosong**  \nyuk cek sepatumu dulu")

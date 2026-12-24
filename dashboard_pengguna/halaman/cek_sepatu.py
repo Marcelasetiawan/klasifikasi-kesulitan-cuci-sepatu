@@ -4,17 +4,17 @@ import streamlit as st
 
 from bantu import ui as U
 from inti import layanan as L
-from inti import tampilan as T
 from inti.model import KELAS
 
-T.header("Cek satu sepatu", "Foto sepatumu, lalu lihat perkiraan level cuci dan paket yang cocok")
+U.judul("Cek [[satu sepatu]]", "Foto sepatumu, nanti Si Kiki kasih tahu level cuci dan harganya", "📸")
 
-kiri, kanan = st.columns([0.42, 0.58], gap="medium")
+kiri, kanan = st.columns([0.4, 0.6], gap="large")
+kelas = None
 
 with kiri:
     with st.container(border=True, key="kartu_foto"):
-        st.markdown("**1 · Foto sepatumu**")
-        sumber = st.segmented_control("Cara mengambil foto", ["Unggah foto", "Pakai kamera", "Coba foto contoh"],
+        st.markdown("#### 1. Mana sepatunya?")
+        sumber = st.segmented_control("Cara mengambil foto", ["Unggah foto", "Pakai kamera", "Coba contoh"],
                                       default="Unggah foto", required=True, key="cs_sumber", label_visibility="collapsed")
         data, nama = None, None
         if sumber == "Unggah foto":
@@ -27,80 +27,78 @@ with kiri:
                 data, nama = f.getvalue(), "Foto kamera"
         else:
             contoh = sorted(p.name for p in U.CONTOH_DIR.glob("*.jpg"))
-            pilih = st.selectbox("Foto contoh", contoh, key="cs_contoh",
-                                 format_func=lambda x: f"Contoh {contoh.index(x) + 1}")
-            data, nama = (U.CONTOH_DIR / pilih).read_bytes(), f"Contoh {contoh.index(pilih) + 1}"
+            pilih = st.selectbox("Foto contoh", contoh, key="cs_contoh", format_func=lambda x: f"Sepatu contoh {contoh.index(x) + 1}")
+            data, nama = (U.CONTOH_DIR / pilih).read_bytes(), f"Sepatu contoh {contoh.index(pilih) + 1}"
         if data is not None:
             st.image(L.siapkan_citra(data)[0], width="stretch")
         else:
-            st.caption(":material/lightbulb: Foto seluruh sepatu dengan cahaya terang dan latar polos agar hasilnya lebih tepat.")
+            st.caption("💡 Foto seluruh sepatu di tempat terang dengan latar polos, biar tebakannya lebih tepat.")
 
 with kanan:
     if data is None:
-        with st.container(border=True, height=460, vertical_alignment="center", horizontal_alignment="center", key="kartu_kosong"):
-            st.markdown(":material/add_a_photo: **Belum ada foto**")
-            st.caption("Unggah atau ambil foto sepatu di sebelah kiri. Mau coba dulu? Pilih *Coba foto contoh*.")
+        with st.container(border=True, key="kartu_pink_kosong"):
+            st.html(f'<div style="text-align:center;padding:1rem 0 .5rem">'
+                    f'<div class="gelembung">Aku belum lihat sepatumu nih.<br>Unggah fotonya di sebelah kiri, ya!</div>{U.maskot("mikir", 240)}'
+                    '<p class="catat" style="margin-top:.6rem">Mau coba dulu? Pilih <b>Coba contoh</b>.</p></div>')
     else:
         try:
-            with st.spinner("Sedang melihat sepatumu..."):
+            with st.spinner("Si Kiki lagi mengamati sepatumu..."):
                 kelas, yakin, prob = U.nilai_sepatu(data)
         except Exception:
-            kelas = None
-            st.error("Foto tidak bisa dibaca. Coba foto lain dengan format JPG, PNG, HEIC, atau WEBP.", icon=":material/broken_image:")
+            st.error("Yah, fotonya tidak bisa dibaca. Coba foto lain berformat JPG, PNG, HEIC, atau WEBP.", icon=":material/broken_image:")
 
         if kelas is not None:
-            with st.container(border=True, key="kartu_hasil"):
-                st.markdown("**2 · Hasil pengecekan**")
-                U.kartu_level(kelas)
-                st.space("small")
+            ragu = yakin < U.AMBANG
+            st.markdown("#### 2. Hasilnya")
+            U.kartu_hasil(kelas, ragu)
+            st.space("small")
+            with st.container(border=True, key="kartu_yakin"):
                 U.kotak_yakin(yakin)
-                if yakin < U.AMBANG:
+                if ragu:
                     kedua = KELAS[sorted(range(3), key=lambda i: prob[i])[-2]]
-                    st.warning(f"Sepatumu bisa jadi **{kelas}** atau **{kedua}**. Petugas akan memastikan levelnya saat sepatu "
-                               "diterima di outlet.", icon=":material/person_search:")
-
-                with st.expander("Lihat peluang tiap level"):
+                    st.caption(f"Sepatumu bisa jadi **{kelas}** ({U.harga(kelas)}) atau **{kedua}** ({U.harga(kedua)}).")
+                with st.expander("Intip peluang tiap level"):
                     dfp = pd.DataFrame({"Level": KELAS, "Peluang": prob})
-                    g = alt.Chart(dfp).mark_bar(cornerRadiusEnd=6, height=22).encode(
-                        x=alt.X("Peluang:Q", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%", title=None)),
+                    g = alt.Chart(dfp).mark_bar(cornerRadius=8, height=24, stroke="#3B1A1F", strokeWidth=2).encode(
+                        x=alt.X("Peluang:Q", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%", title=None, grid=False)),
                         y=alt.Y("Level:N", sort=KELAS, title=None),
-                        color=alt.Color("Level:N", scale=alt.Scale(domain=KELAS, range=[U.WARNA[c] for c in KELAS]), legend=None),
+                        color=alt.Color("Level:N", scale=alt.Scale(domain=KELAS, range=[U.PAKET[c]["muda"] for c in KELAS]), legend=None),
                         tooltip=["Level", alt.Tooltip("Peluang:Q", format=".0%")])
-                    t = g.mark_text(align="left", dx=5, fontWeight=700).encode(text=alt.Text("Peluang:Q", format=".0%"),
-                                                                              color=alt.value("#1F1F1F"))
-                    st.altair_chart((g + t).properties(height=120, background="transparent"), width="stretch")
+                    t = g.mark_text(align="left", dx=6, fontWeight=800).encode(text=alt.Text("Peluang:Q", format=".0%"),
+                                                                              color=alt.value("#3B1A1F"))
+                    st.altair_chart((g + t).properties(height=125, background="transparent").configure_view(stroke=None), width="stretch")
 
-                with st.container(horizontal=True):
-                    if st.button("Tambahkan ke daftar cucian", icon=":material/add_shopping_cart:", type="primary", key="cs_tambah"):
-                        if U.tambah(nama, data, kelas, yakin):
-                            st.toast(f"{nama} masuk ke daftar cucian (level {kelas}).", icon=":material/check_circle:")
-                        else:
-                            st.toast("Sepatu ini sudah ada di daftar cucian.", icon=":material/info:")
-                    st.page_link("halaman/pesanan.py", label="Lihat daftar cucian", icon=":material/shopping_bag:")
+            with st.container(horizontal=True, vertical_alignment="center"):
+                if st.button("Masukkan ke daftar cucian", icon=":material/add_shopping_cart:", type="primary", key="cs_tambah"):
+                    if U.tambah(nama, data, kelas, yakin):
+                        st.toast(f"Sip! {nama} masuk daftar cucian.", icon="🧺")
+                    else:
+                        st.toast("Sepatu ini sudah ada di daftar cucian.", icon="👌")
+                st.page_link("halaman/pesanan.py", label="Lihat daftar cucian", icon=":material/shopping_bag:")
 
-    if data is not None and kelas is not None:
-        a, b = st.columns(2, gap="medium")
-        with a:
-            with st.container(border=True, key="kartu_paket_hasil"):
-                st.markdown("**Paket yang disarankan**")
-                U.kartu_paket(kelas)
-        with b:
-            with st.container(border=True, key="kartu_tips"):
-                st.markdown("**Tips merawat sepatumu**")
-                U.daftar_tips(kelas)
+if kelas is not None:
+    st.space("medium")
+    a, b = st.columns(2, gap="large")
+    with a:
+        st.markdown("#### Paket yang cocok")
+        U.kartu_paket(kelas)
+    with b:
+        with st.container(border=True, key="kartu_kuning_tips"):
+            st.markdown("#### Tips dari Si Kiki")
+            U.daftar_tips(kelas)
 
-if data is not None and kelas is not None:
-    st.space("small")
+    st.space("medium")
     with st.container(border=True, key="kartu_peta"):
-        st.markdown("**Bagian sepatu yang paling diperhatikan sistem**")
-        if st.toggle("Tampilkan", key="cs_peta", help="Warna merah menandai bagian foto yang paling memengaruhi hasil."):
+        st.markdown("#### Bagian mana yang paling kotor?")
+        if st.toggle("Tunjukkan bagian yang diperhatikan Si Kiki", key="cs_peta"):
             with st.spinner("Menandai bagian sepatu..."):
                 gambar = U.peta(data)
-            p1, p2, p3 = st.columns([1, 1, 1.2], gap="medium")
+            p1, p2, p3 = st.columns([1, 1, 1.1], gap="medium")
             p1.image(L.siapkan_citra(data)[0], caption="Foto kamu", width="stretch")
-            p2.image(gambar, caption="Bagian yang diperhatikan", width="stretch")
+            p2.image(gambar, caption="Yang diperhatikan Si Kiki", width="stretch")
             with p3:
-                st.markdown("Warna **merah dan kuning** adalah bagian yang paling diperhatikan sistem saat menilai sepatumu, "
-                            "biasanya area yang kotor, bernoda, atau berlumpur. Warna **biru** berarti bagian itu tidak banyak "
-                            "berpengaruh.")
-                st.caption("Kalau warna merah justru ada di lantai atau latar, coba foto ulang dengan latar yang lebih polos.")
+                st.html('<div class="catat"><b>Cara bacanya:</b><br>🔴 <b>Merah/kuning</b> = bagian yang paling diperhatikan, biasanya '
+                        "bagian kotor, bernoda, atau berlumpur.<br>🔵 <b>Biru</b> = bagian yang tidak banyak berpengaruh.<br><br>"
+                        "Kalau merahnya malah di lantai atau latar, coba foto ulang dengan latar yang lebih polos, ya.</div>")
+        else:
+            st.caption("Nyalakan tombol di atas untuk melihat bagian sepatu yang paling menentukan hasil.")
