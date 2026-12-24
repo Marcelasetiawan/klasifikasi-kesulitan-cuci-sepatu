@@ -264,6 +264,61 @@ CSS = """
 .struk .tot { border-top: 2px dashed #9A8F8C; margin-top: .5rem; padding-top: .6rem; font-weight: 700; font-size: 1.05rem; }
 .struk .kaki { text-align: center; font-size: .78rem; color: #5E5E5E; margin-top: .8rem; }
 .catat { font-family: 'Nunito', sans-serif; font-size: .98rem; color: #3B2C29; line-height: 1.6; }
+
+/* ================= ukuran tulisan diperbesar (lebih mudah dibaca) ================= */
+html { font-size: 17px; }
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p, [data-testid="stMain"] [data-testid="stMarkdownContainer"] li { font-size: 1.1rem; line-height: 1.6; }
+[data-testid="stMain"] [data-testid="stCaptionContainer"], [data-testid="stMain"] [data-testid="stCaptionContainer"] p { font-size: 1rem !important; }
+[data-testid="stMain"] label p, [data-testid="stMain"] [data-testid="stWidgetLabel"] p { font-size: 1.05rem !important; font-weight: 700; }
+[data-testid="stMain"] button p, [data-testid="stMain"] [data-testid="stPageLink"] a span { font-size: 1.05rem !important; }
+[data-testid="stMain"] [data-testid="stExpander"] summary p { font-size: 1.12rem !important; }
+[data-testid="stMain"] h3 { font-size: 2rem !important; }
+[data-testid="stMain"] h4 { font-size: 1.55rem !important; }
+.jdl h1 { font-size: 2.8rem !important; }
+.jdl p { font-size: 1.2rem; }
+.jdl .ikon { width: 74px; height: 74px; font-size: 2.4rem; }
+.sambut h2 { font-size: 3.1rem !important; }
+.sambut p { font-size: 1.25rem; }
+.sambut .tag { font-size: 1.05rem; }
+.harga-mini span { font-size: 1.05rem; padding: .5rem .95rem; }
+.gelembung { font-size: 1.15rem; max-width: 340px; }
+.lkh b { font-size: 1.35rem; }
+.lkh span { font-size: 1.05rem; }
+.lkh .e { font-size: 2.4rem; }
+.pkt .atas b { font-size: 2rem; }
+.pkt .atas small { font-size: .88rem; }
+.pkt .label-harga { font-size: 1.3rem; }
+.pkt .isi { font-size: 1.08rem; }
+.hasil-k .lv { font-size: 3.5rem; }
+.hasil-k .lv small { font-size: 1.3rem; }
+.hasil-k .tt { font-size: .9rem; }
+.hasil-k .stiker { font-size: 1.45rem; }
+.yakin b { font-size: 1.2rem; }
+.yakin small { font-size: 1.02rem; }
+.yakin .titik i { width: 20px; height: 20px; }
+.tips li { font-size: 1.1rem; margin-bottom: .75rem; }
+.chip-grid b { font-size: 2.5rem; }
+.chip-grid span { font-size: 1.05rem; }
+.lbl-lv { font-size: 1.05rem; }
+.struk .br { font-size: 1.02rem; }
+.struk .kop b { font-size: 1.3rem; }
+.struk .tot { font-size: 1.15rem; }
+.struk .kaki { font-size: .88rem; }
+.catat { font-size: 1.1rem; }
+.catat small { font-size: .98rem; }
+
+/* ================= menu sidebar: sudah berwarna sebelum dipilih, berubah saat dipilih ================= */
+[data-testid="stSidebarNav"] a { background: #8F2A3C; border: 2px solid rgba(242,181,68,.55); border-radius: 30px;
+  margin: 6px 10px; padding: .6rem 1.05rem; box-shadow: 3px 3px 0 #3B0C15; transition: background .12s, transform .08s; }
+[data-testid="stSidebarNav"] a span { font-size: 1.08rem !important; font-weight: 800; color: #FFF7EE !important; }
+[data-testid="stSidebarNav"] a [data-testid="stIconMaterial"] { color: #F2B544 !important; }
+[data-testid="stSidebarNav"] a:hover:not([aria-current="page"]) { background: #A8384B; transform: translate(-1px, -1px); }
+[data-testid="stSidebarNav"] a[aria-current="page"] { background: #FFF7EE; border-color: #F2B544; box-shadow: 3px 3px 0 #F2B544; }
+[data-testid="stSidebarNav"] a[aria-current="page"] span, [data-testid="stSidebarNav"] a[aria-current="page"] [data-testid="stIconMaterial"] { color: #7A1C2B !important; }
+[data-testid="stNavSectionHeader"] { font-size: .95rem !important; margin-top: .6rem; }
+section[data-testid="stSidebar"][aria-expanded="true"] { width: 350px !important; min-width: 350px !important; }
+[data-testid="stSidebarNav"] a span { white-space: nowrap; overflow: visible; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { font-size: 1.08rem; }
 </style>
 """
 

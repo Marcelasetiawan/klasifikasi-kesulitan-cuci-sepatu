@@ -8,7 +8,7 @@ from inti.model import KELAS
 
 U.judul("Cek [[satu sepatu]]", "Foto sepatumu, nanti Si Kiki kasih tahu level cuci dan harganya", "📸")
 
-kiri, kanan = st.columns([0.4, 0.6], gap="large")
+kiri, kanan = st.columns([0.45, 0.55], gap="large")
 kelas = None
 
 with kiri:

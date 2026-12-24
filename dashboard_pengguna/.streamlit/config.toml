@@ -12,7 +12,7 @@ baseRadius = "14px"
 buttonRadius = "30px"
 # Arial seperti poster; Arimo (bentuk huruf sama dengan Arial) dipakai bila Arial tidak ada di perangkat
 font = "'Nunito':https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap, Arial, sans-serif"
-baseFontSize = 15
+baseFontSize = 17
 headingFontWeights = [700, 700, 700, 600, 600, 600]
 linkUnderline = false
 chartCategoricalColors = ["#7A1C2B", "#C9932B", "#4A5568", "#C0687A", "#4E8A5B", "#9C9491"]
